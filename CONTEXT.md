@@ -1,127 +1,116 @@
 # 📋 Registro de Contexto y Seguimiento Técnico
 
-**Fecha:** 1 de Noviembre de 2026  
+**Última Actualización:** 2 de Noviembre de 2026  
 **Proyecto:** Portafolio Web Personal (Ruby on Rails 8.0)  
 **Autor:** Nicolas Mahecha  
 **Servidor GCP:** `35.255.35.187` (`nicolasmelectronic`)  
-**Dominio Principal:** `https://nicolasmahecha.com`
+**Dominio Principal:** `https://nicolasmahecha.com`  
+**Perfil Profesional (2026):** Electronic Engineer | Low-Voltage Systems, BAS/SCADA & IoT Integration Specialist (Florida)
 
 ---
 
-## 🎯 1. Objetivo de la Sesión
-Integrar de forma profesional y dinámica todos los microservicios y proyectos reales que se encuentran actualmente desplegados y corriendo en el servidor en la nube de Google Cloud Platform (GCP) en el sitio web de portafolio, tanto en la **sección de proyectos de la página principal (`/`)** como en la **página dedicada de proyectos (`/projects`)**.
+## 🎯 1. Resumen de Sesiones y Objetivos
+
+### Sesión 2 (2 de Noviembre de 2026) - Posicionamiento Profesional y Sincronización Bilingüe (EN/ES)
+- **Objetivo:** Actualizar el sitio web para sincronizarlo al 100% con la Hoja de Vida 2026 y el perfil técnico en Florida (Baja Tensión, BAS, SCADA Ignition e IoT).
+- **Alineación Académica:** Retirar completamente la mención de la maestría inconclusa en la UBA y estandarizar en todo el sitio el **Posgrado en Gerencia de Proyectos y BI (Politécnico Grancolombiano)** con equivalencia oficial verificada en EE. UU. ante **WES (World Education Services)**.
+- **Redacción Profesional:** Eliminar la voz de agencia en primera persona plural (*"We optimize...", "We develop..."*) y adoptar un tono de Senior Engineer en tercera persona.
+- **Sincronización Total Bilingüe:** Traducir textos hardcoded que persistían en las vistas en español (`/es`, `/es/services`, `/es/projects`, `/es/about`) y agregar el Caso de Estudio 03 de Baja Tensión tanto en el catálogo de proyectos como en el Home.
+- **Regla Crítica de Seguridad / Anti-Bot:** Mantener estrictamente inalterado el número telefónico público `+1 (904) 385-0725` y el enlace directo de WhatsApp en `/contact`.
+
+### Sesión 1 (1 de Noviembre de 2026) - Integración de Microservicios en Vivo
+- **Objetivo:** Integrar microservicios reales desplegados en Google Cloud Platform (GCP) con enlaces Nginx, capturas auténticas de pantalla y modelo `Project` dinámico con I18n.
 
 ---
 
-## 🔍 2. Auditoría del Servidor y Mapeo Nginx
-
-Se realizó una inspección vía SSH a las configuraciones de Nginx (`/etc/nginx/sites-available/` y `/etc/nginx/sites-enabled/`) y los contenedores Docker en ejecución:
+## 🔍 2. Auditoría del Servidor y Mapeo de Servicios en Producción
 
 | Puerto | Contenedor / Servicio | Ruta Nginx / Dominio | Descripción del Proyecto | Estado en Vivo |
 | :---: | :--- | :--- | :--- | :---: |
-| **3000** | `ordenapp_web_container` | `https://nicolasmahecha.com/ordenapp/` | **OrdenApp**: Plataforma SaaS empresarial de gestión de activos, mantenimiento y despacho de órdenes de trabajo en tiempo real. | 🟢 En línea |
-| **3001** | `backyard_rails_web` (API) + `/var/www/backyard` (Expo Web) | `https://nicolasmahecha.com/backyard/` *(API en `/backyardAIAPI/`)* | **Backyard AI**: Rediseño paisajístico de exteriores con IA generativa multimodal (Google Gemini Vision y Nano Banana) adaptado a botánica nativa. | 🟢 En línea |
-| **3002** | `portfolio-web-1` | `https://nicolasmahecha.com/` | **Portfolio**: Aplicación Rails 8 con arquitectura Hotwire, Tailwind CSS y servidor Puma. | 🟢 En línea |
-| **5000** | `drumplay-app` | `https://nicolasmahecha.com/drumplay/` | **DrumPlay**: Plataforma interactiva de práctica para batería electrónica (Alesis Nitro Mesh) con pentagrama doble en tiempo real (MIDI vs DSP de audio con Librosa/Demucs). | 🟢 En línea |
-| **8000** | `alarmtronics-receptionist` | `https://voz.nicolasmahecha.com` | **Alarmtronics Voice Dispatch**: Recepcionista telefónico de IA conversacional para alarmas de incendio/intrusión con Google Gemini Live API y telefonía Telnyx TeXML. | 🟢 En línea |
-| **5432** | `portfolio-postgres-1` | `localhost:5432` | **PostgreSQL 15**: Motor de base de datos relacional compartido en el servidor. | 🟢 Activo |
+| **3000** | `ordenapp_web_container` | `https://nicolasmahecha.com/ordenapp/` | **OrdenApp**: SaaS empresarial de gestión de activos y despacho de órdenes en campo. | 🟢 En línea |
+| **3001** | `backyard_rails_web` (API) + `/var/www/backyard` (Expo) | `https://nicolasmahecha.com/backyard/` *(API en `/backyardAIAPI/`)* | **Backyard AI**: Transformación paisajística con Google Gemini Vision y Nano Banana. | 🟢 En línea |
+| **3002** | `portfolio_web_1` | `https://nicolasmahecha.com/` | **Portfolio**: Aplicación Rails 8 con Hotwire, Tailwind CSS y Puma. | 🟢 En línea |
+| **5000** | `drumplay-app` | `https://nicolasmahecha.com/drumplay/` | **DrumPlay**: Plataforma interactiva de batería electrónica (Web MIDI API + Demucs DSP). | 🟢 En línea |
+| **8000** | `alarmtronics-receptionist` | `https://voz.nicolasmahecha.com` | **Alarmtronics Voice Dispatch**: Agente de voz IA para despacho de alarmas (Telnyx + Gemini Live). | 🟢 En línea |
+| **N/A** | Hardware / Field Study | N/A | **Caso de Estudio 01**: Red autónoma solar off-grid para RV (ESP32, Modbus RTU, MQTT). | 🟢 Caso de Estudio |
+| **N/A** | Hardware / Field Study | N/A | **Caso de Estudio 03**: Despliegue comercial de baja tensión, seguridad FASA/BASA y racks MDF/IDF. | 🟢 Caso de Estudio |
+| **5432** | `portfolio-postgres-1` | `localhost:5432` | **PostgreSQL 15**: Motor relacional de base de datos. | 🟢 Activo |
 
 ---
 
-## 📸 3. Generación y Captura de Assets Reales
+## 📄 3. Hoja de Vida y Credenciales Verificadas
 
-Utilizando Chromium Headless directamente sobre los endpoints públicos en HTTPS, se extrajeron capturas de pantalla auténticas de alta resolución para evitar placeholders y reflejar el software real:
-- `app/assets/images/projects/ordenapp.png`
-- `app/assets/images/projects/backyard.png`
-- `app/assets/images/projects/drumplay.png`
-- `app/assets/images/projects/alarmtronics.png`
-
-Todos los assets quedaron registrados en el pipeline moderno de Rails (Propshaft) y se digieren automáticamente en producción (`/assets/projects/...`).
-
----
-
-## 🛠️ 4. Cambios Realizados en el Backend (Ruby on Rails)
-
-### 4.1. Migración de Base de Datos
-- **Archivo:** `db/migrate/20261101230000_add_details_to_projects.rb`
-- **Nuevas Columnas en la tabla `projects`:**
-  - `url`: Enlace directo al proyecto en producción.
-  - `tags`: Tecnologías y dependencias clave en formato lista.
-  - `status`: Estado del servicio (ej. *"Live Platform"*, *"Live Demo"*, *"Live Voice System"*).
-  - `featured`: Booleano para destacar en el Home (`default: true`).
-  - `position`: Entero para controlar el orden de visualización.
-  - `category`: Categoría funcional (SaaS, IA, Audio, IoT).
-  - `port`: Puerto de red en el host (ej. `3000`, `3001`, `5000`, `8000`).
-  - `github_url`: Enlace opcional a código fuente.
-- **Esquema:** Actualizado a la versión `2026_11_01_230000` en `db/schema.rb`.
-
-### 4.2. Modelo `Project` (`app/models/project.rb`)
-- Scopes: `scope :featured` y `scope :ordered`.
-- Helpers: `tags_list`, `live?`, `key`.
-- Soporte I18n Dinámico: Métodos `localized_title`, `localized_description`, `localized_category` que consultan automáticamente las traducciones según el idioma actual (`:es` / `:en`).
-- Método de Resiliencia: `Project.display_projects` retorna los registros de la base de datos o, en caso de bases de datos vacías/frías, un conjunto de fallback estructurado para garantizar que la interfaz jamás quede vacía.
-
-### 4.3. Semillas de Base de Datos (`db/seeds.rb`)
-- Script idempotente con los 4 proyectos en vivo y el caso de estudio de hardware IoT (*Autonomous RV Off-Grid Energy Grid*), permitiendo inicializaciones y actualizaciones seguras en cualquier entorno mediante `rails db:seed`.
-
-### 4.4. Controlador `PagesController` (`app/controllers/pages_controller.rb`)
-- Acciones `home` y `projects` actualizadas para cargar `@projects = Project.display_projects`.
-
-### 4.5. Internacionalización (`config/locales/en.yml` y `config/locales/es.yml`)
-- Creados bloques completos de traducción bilingüe para:
-  - Títulos y subtítulos de sección.
-  - Textos descriptivos y categorías de cada proyecto en inglés y español.
-  - Botones de acción (*"Launch Live App"* / *"Abrir Proyecto"*).
-  - Filtros y etiquetas de infraestructura.
+- **Nuevo Documento CV 2026:**
+  - Archivo fuente: `public/nicolas_mahecha_lv_resume_2026.pdf`.
+  - Enlaces de descarga configurados en `/about` y en el Hero del Home (`cta_resume`).
+- **Verificación WES (World Education Services):**
+  - **Título Oficial:** *Postgraduate in Project Management & BI - Politécnico Grancolombiano (WES Verified)* / *Especialización en Gerencia de Proyectos y BI - Politécnico Grancolombiano (Verificado por WES)*.
+  - Credenciales reflejadas en: Home Hero Badge, sección "About Me" y sección "Certifications & Credentials" de `/en`, `/es`, `/about`.
+- **Licencia FASA/BASA de Florida:**
+  - Fire Alarm System Agent (FASA) / Burglar Alarm System Agent (BASA), Estado de Florida.
+  - Badges agregados en `/about` (*"FASA/BASA Active License"* / *"Licencia FASA/BASA Activa"*) y en el Home.
+- **Especialización SCADA:**
+  - *SCADA & IIoT Systems Specialist (Ignition)* con *Inductive Automation Platform*.
 
 ---
 
-## 🎨 5. Cambios Realizados en el Frontend (UI / UX)
+## 🛠️ 4. Arquitectura y Cambios Técnicos en el Código
 
-### 5.1. Página Principal (`app/views/pages/home.html.erb`)
-- Sección `#projects` rediseñada con estética dark mode, baliza verde pulsante (*"Live in Production"*), mockup de ventana de navegador con dirección URL real y etiqueta del puerto.
-- Imagen interactiva con efecto zoom y overlay: hacer clic en la fotografía o en el botón **"Launch Live App ↗"** abre la aplicación web en una nueva pestaña (`target="_blank"` con `rel="noopener noreferrer"`).
-- Tarjetas ordenadas alternadas en diseño responsive (2 columnas en pantallas grandes).
+### 4.1. Modelo `Project` (`app/models/project.rb`)
+- **Método `localized_tags_list`:** Permite traducir dinámicamente las etiquetas de tecnologías según el idioma activo (`I18n.t("project_items.#{key}.tags")`), evitando mostrar etiquetas en inglés cuando el usuario navega en español.
+- **Métodos I18n de Highlighting:** `localized_highlight_title` y `localized_highlight_subtitle` para renderizar el bloque métrico del Caso de Estudio 03 en la vista previa del proyecto.
+- **Caso de Estudio 03 en Base de Datos y Fallback:**
+  - Título: *Commercial Low-Voltage, Life Safety & Smart Security Integration*
+  - Tags EN: `FASA/BASA Certified, Cat6 & MDF/IDF Racks, DSC Neo & Alarm.com, Fire Alarm (SLC/NAC), Access Control & Relays, NEC Compliance`
+  - Tags ES: `Certificado FASA/BASA, Cat6 y Racks MDF/IDF, DSC Neo y Alarm.com, Incendio (SLC/NAC), Control de Acceso y Relés, Normativa NEC`
 
-### 5.2. Catálogo de Proyectos (`app/views/pages/projects.html.erb`)
-- Rediseño completo reemplazando la lista horizontal básica anterior.
-- Banner de especificaciones de infraestructura en la nube (GCP, Nginx SSL, Docker, PostgreSQL).
-- **Filtros por Categoría en Tiempo Real:** Botones interactivos en JavaScript (Todos, IA & Multimodal, Web & SaaS, Audio & DSP, IoT & Hardware).
-- Grid de 2 columnas con tarjetas completas, badges, etiquetas de tecnologías y botones de lanzamiento directo.
+### 4.2. Localización y Diccionarios (`config/locales/en.yml` y `config/locales/es.yml`)
+- **Sección `services_page`:**
+  - `capabilities_heading`: "Technical Capabilities" / "Capacidades Técnicas".
+  - Capacidades específicas para cada pilar: PLCs, SCADA Ignition, Protocolos Industriales, Rails 8, Stimulus/Turbo, PostgreSQL/Redis, AWS, Sistemas Embebidos, LoRaWAN/MQTT, Monitoreo Solar y Automatización BAS.
+  - Botones de acción traducidos:
+    - *Industrial:* "Inquire for Industrial SCADA Contracts" / "Consultar por Proyectos SCADA".
+    - *Software:* "Inquire for Software Solutions" / "Consultar por Soluciones de Software".
+    - *IoT:* "Inquire for Smart Home & IoT Solutions" / "Consultar por Soluciones IoT y Baja Tensión".
+- **Sección `cta_banner` (Home y Projects):**
+  - Títulos, descripciones y botones localizados al 100% (*"¿Listo para Optimizar tus Sistemas?"*, *"¿Tienes un Desafío Complejo de Ingeniería?"*, *"Agendar Consulta Técnica"*, *"Enviar Mensaje Directo"*, *"Contáctame"*).
+- **Core Technical Expertise en `/about`:**
+  - Actualizada la Caja 3 de *Sustainable Tech* a:
+    - **EN:** `Low-Voltage, Security & Life Safety` (Florida FASA/BASA Certified & NEC Compliance, Structured Cabling Cat6 & MDF/IDF Server Racks, DSC Neo, Alarm.com Z-Wave, Fire SLC/NAC & Access Control).
+    - **ES:** `Baja Tensión, Seguridad y Protección contra Incendios` (Certificación FASA/BASA de Florida y Normativa NEC, Cableado Estructurado Cat6 y Racks MDF/IDF, DSC Neo, Alarm.com Z-Wave, Incendio SLC/NAC y Control de Acceso).
 
-### 5.3. Build de Estilos (`package.json`)
-- Se corrigió el comando `"build:css"` para apuntar explícitamente a `./config/tailwind.config.js`, eliminando la advertencia de utilidades no detectadas y generando la hoja de estilos minificada en `app/assets/builds/application.css`.
+### 4.3. Vistas (`app/views/pages/`)
+- **`home.html.erb`:**
+  - Reemplazado `"Learn Scope & Specs"` hardcoded por `<%= t('home.services.learn_scope') %>`.
+  - Integrado `project.localized_tags_list` para todas las tarjetas de proyectos.
+  - Tarjeta de credencial UBA reemplazada por la de Politécnico Grancolombiano / WES.
+  - Banner inferior conectado a `<%= t('home.cta_banner.*') %>`.
+- **`services.html.erb`:**
+  - Párrafos conectados a `home.services.*.description` (redacción en 3ra persona profesional sin "We").
+  - Bullets y botones de llamado a la acción completamente dinámicos con `services_page.*`.
+- **`projects.html.erb`:**
+  - Etiquetas reemplazadas por `project.localized_tags_list`.
+  - Banner CTA inferior conectado a `<%= t('projects.cta_banner.*') %>`.
+- **`about.html.erb`:**
+  - Badge superior conectado a `<%= t('about.fasa_basa_badge') %>`.
+  - Encabezado de credenciales conectado a `<%= t('about.verified_credentials') %>`.
+  - Icono de la Caja 3 actualizado a `mdi-shield-lock-outline`.
 
 ---
 
-## 🚀 6. CI/CD y Pipeline de Despliegue
+## 🔒 5. Políticas y Restricciones Permanentes
 
-1. **Script de Despliegue (`deploy_script.sh`):**
-   - Agregado el paso `rails db:seed` inmediatamente después de `rails db:migrate` para sincronizar automáticamente los nuevos proyectos al reiniciar contenedores.
-2. **GitHub Actions Workflow (`.github/workflows/deploy.yml`):**
-   - Actualizada la plantilla del script de despliegue en el runner para invocar `db:migrate` y `db:seed`.
-3. **Commit Git:**
-   - Commit creado localmente en la rama `main`:
-     ```text
-     commit 18d0484
-     Author: Nicolas Mahecha
-     Date:   Sun Nov 1 19:44:14 2026 -0500
-     
-     Add live running microservices to portfolio with Nginx links and authentic screenshots
-     ```
+1. **Número de Contacto y WhatsApp:**
+   - Teléfono público: `+1 (904) 385-0725` (filtro público contra bots).
+   - Este número y su enlace de WhatsApp en `app/views/pages/contact.html.erb` **no deben ser alterados**.
+2. **Entorno Docker Local:**
+   - Contenedor web: `portfolio_web_1` en puerto local `3002`.
+   - Cuando se editen vistas o traducciones en modo producción, se debe reiniciar el contenedor (`docker restart portfolio_web_1`) para recargar los diccionarios I18n y las plantillas compiladas de ERB.
 
 ---
 
-## 📌 7. Próximos Pasos para Desplegar a Producción
+## 📦 6. Historial de Commits Clave
 
-Para aplicar los cambios en el servidor en vivo:
-1. Enviar los cambios al repositorio remoto:
-   ```bash
-   git push origin main
-   ```
-2. GitHub Actions compilará la imagen de Docker `nicolasmd/portfolio:latest`, la subirá a Docker Hub y se conectará por SSH a `35.255.35.187` para ejecutar `deploy_script.sh`.
-3. Validar la respuesta del sitio en producción:
-   ```bash
-   curl -I https://nicolasmahecha.com/
-   curl -I https://nicolasmahecha.com/projects
-   ```
+- `832d0f5`: *Synchronize EN and ES views: localize services, about credentials, projects CTA and tags*
+- `663e1d5`: *add information about services and update resume*
+- `18d0484`: *Add live running microservices to portfolio with Nginx links and authentic screenshots*
