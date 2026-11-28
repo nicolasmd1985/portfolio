@@ -25,20 +25,20 @@
     <!-- Cloud Infrastructure Quick Specs -->
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-4xl mx-auto border-t border-white/5 pt-8 text-left">
       <div class="bg-gray-900/60 border border-white/5 rounded-xl p-4">
-        <span class="text-[11px] text-teal-400 font-mono block uppercase">Compute Host</span>
-        <span class="text-sm font-bold text-white">Google Cloud Engine</span>
+        <span class="text-[11px] text-teal-400 font-mono block uppercase"><%= t('projects.infra_specs.compute_label') %></span>
+        <span class="text-sm font-bold text-white"><%= t('projects.infra_specs.compute_value') %></span>
       </div>
       <div class="bg-gray-900/60 border border-white/5 rounded-xl p-4">
-        <span class="text-[11px] text-teal-400 font-mono block uppercase">Reverse Proxy</span>
-        <span class="text-sm font-bold text-white">Nginx + SSL Certbot</span>
+        <span class="text-[11px] text-teal-400 font-mono block uppercase"><%= t('projects.infra_specs.proxy_label') %></span>
+        <span class="text-sm font-bold text-white"><%= t('projects.infra_specs.proxy_value') %></span>
       </div>
       <div class="bg-gray-900/60 border border-white/5 rounded-xl p-4">
-        <span class="text-[11px] text-teal-400 font-mono block uppercase">Orchestration</span>
-        <span class="text-sm font-bold text-white">Docker Microservices</span>
+        <span class="text-[11px] text-teal-400 font-mono block uppercase"><%= t('projects.infra_specs.orchestration_label') %></span>
+        <span class="text-sm font-bold text-white"><%= t('projects.infra_specs.orchestration_value') %></span>
       </div>
       <div class="bg-gray-900/60 border border-white/5 rounded-xl p-4">
-        <span class="text-[11px] text-teal-400 font-mono block uppercase">Database Engine</span>
-        <span class="text-sm font-bold text-white">PostgreSQL 15 (Shared)</span>
+        <span class="text-[11px] text-teal-400 font-mono block uppercase"><%= t('projects.infra_specs.database_label') %></span>
+        <span class="text-sm font-bold text-white"><%= t('projects.infra_specs.database_value') %></span>
       </div>
     </div>
   </div>
@@ -128,40 +128,46 @@
                 <% end %>
               </div>
 
-              <!-- Project Image with interactive overlay -->
-              <div class="relative aspect-video bg-gray-950 overflow-hidden">
-                <% if project.live? %>
-                  <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block w-full h-full relative group/img" title="<%= t('projects.launch_live') %>: <%= project.localized_title %>">
-                <% end %>
+              <!-- Project Image / Architecture Diagram with interactive overlay -->
+              <% if project.key == "commercial_low_voltage_life_safety_smart_security_integration" %>
+                <div class="bg-gray-950 p-4">
+                  <%= render "pages/case_study_03_diagram", diagram_id: "projects-cs3" %>
+                </div>
+              <% else %>
+                <div class="relative aspect-video bg-gray-950 overflow-hidden">
+                  <% if project.live? %>
+                    <a href="<%= project.url %>" target="_blank" rel="noopener noreferrer" class="block w-full h-full relative group/img" title="<%= t('projects.launch_live') %>: <%= project.localized_title %>">
+                  <% end %>
 
-                <% if project.localized_highlight_title.present? %>
-                  <div class="w-full h-full bg-gradient-to-br from-gray-900 to-gray-950 p-6 border border-white/5 flex flex-col justify-center items-center text-center">
-                    <div class="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mb-3 text-teal-400">
-                      <i class="mdi mdi-shield-home text-3xl"></i>
+                  <% if project.localized_highlight_title.present? %>
+                    <div class="w-full h-full bg-gradient-to-br from-gray-900 to-gray-950 p-6 border border-white/5 flex flex-col justify-center items-center text-center">
+                      <div class="w-14 h-14 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center mb-3 text-teal-400">
+                        <i class="mdi mdi-shield-home text-3xl"></i>
+                      </div>
+                      <h4 class="text-white font-bold orbitron-font text-base mb-1"><%= project.localized_highlight_title %></h4>
+                      <span class="text-xs text-gray-400 font-medium max-w-xs leading-relaxed"><%= project.localized_highlight_subtitle %></span>
                     </div>
-                    <h4 class="text-white font-bold orbitron-font text-base mb-1"><%= project.localized_highlight_title %></h4>
-                    <span class="text-xs text-gray-400 font-medium max-w-xs leading-relaxed"><%= project.localized_highlight_subtitle %></span>
-                  </div>
-                <% elsif project.image.present? %>
-                  <%= image_tag project.image, alt: project.localized_title, class: "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" %>
-                <% else %>
-                  <div class="w-full h-full flex flex-col items-center justify-center text-gray-600">
-                    <i class="mdi mdi-application text-5xl mb-2"></i>
-                    <span class="text-xs font-mono">No Preview Available</span>
-                  </div>
-                <% end %>
+                  <% elsif project.image.present? %>
+                    <%= image_tag project.image, alt: project.localized_title, class: "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" %>
+                  <% else %>
+                    <div class="w-full h-full flex flex-col items-center justify-center text-gray-600">
+                      <i class="mdi mdi-application text-5xl mb-2"></i>
+                      <span class="text-xs font-mono">No Preview Available</span>
+                    </div>
+                  <% end %>
 
-                <% if project.live? %>
-                  <!-- Floating Hover Prompt -->
-                  <div class="absolute inset-0 bg-gray-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                    <span class="inline-flex items-center gap-2 bg-teal-500 text-gray-950 font-bold text-sm px-4 py-2 rounded-xl shadow-2xl">
-                      <span><%= t('projects.launch_live') %></span>
-                      <i class="mdi mdi-open-in-new text-base"></i>
-                    </span>
-                  </div>
-                  </a>
-                <% end %>
-              </div>
+                  <% if project.live? %>
+                    <!-- Floating Hover Prompt -->
+                    <div class="absolute inset-0 bg-gray-950/50 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                      <span class="inline-flex items-center gap-2 bg-teal-500 text-gray-950 font-bold text-sm px-4 py-2 rounded-xl shadow-2xl">
+                        <span><%= t('projects.launch_live') %></span>
+                        <i class="mdi mdi-open-in-new text-base"></i>
+                      </span>
+                    </div>
+                    </a>
+                  <% end %>
+                </div>
+              <% end %>
 
               <!-- Project Content Body -->
               <div class="p-6 md:p-8">

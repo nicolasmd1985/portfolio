@@ -1,0 +1,314 @@
+<% uid = local_assigns.fetch(:diagram_id, "cs3") %>
+<div class="w-full rounded-xl bg-gray-950 border border-teal-500/20 p-2 md:p-4 shadow-xl">
+  <svg
+    viewBox="0 0 840 430"
+    preserveAspectRatio="xMidYMid meet"
+    class="w-full h-auto block"
+    style="width: 100%; height: auto; display: block;"
+    role="img"
+    aria-labelledby="<%= uid %>-title <%= uid %>-desc"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="<%= uid %>-title"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.aria_title') %></title>
+    <desc id="<%= uid %>-desc"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.aria_desc') %></desc>
+
+    <defs>
+      <!-- Subtle Blueprint Dot Grid -->
+      <pattern id="<%= uid %>-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+        <circle cx="1.5" cy="1.5" r="1" fill="rgba(148,163,184,0.12)" />
+      </pattern>
+
+      <!-- Card Surface Gradient -->
+      <linearGradient id="<%= uid %>-card-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#111827" stop-opacity="0.96" />
+        <stop offset="100%" stop-color="#0b1120" stop-opacity="0.98" />
+      </linearGradient>
+
+      <!-- Connector Gradients -->
+      <linearGradient id="<%= uid %>-conn-1" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#14b8a6" />
+        <stop offset="100%" stop-color="#38bdf8" />
+      </linearGradient>
+      <linearGradient id="<%= uid %>-conn-2" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#38bdf8" />
+        <stop offset="100%" stop-color="#f59e0b" />
+      </linearGradient>
+      <linearGradient id="<%= uid %>-conn-3" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#f59e0b" />
+        <stop offset="100%" stop-color="#10b981" />
+      </linearGradient>
+
+      <!-- Subtle Top Glow -->
+      <radialGradient id="<%= uid %>-glow" cx="50%" cy="0%" r="70%">
+        <stop offset="0%" stop-color="#14b8a6" stop-opacity="0.14" />
+        <stop offset="100%" stop-color="#030712" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Canvas Backdrop -->
+    <rect x="0" y="0" width="840" height="430" rx="12" fill="#030712" />
+    <rect x="0" y="0" width="840" height="430" rx="12" fill="url(#<%= uid %>-grid)" />
+    <rect x="0" y="0" width="840" height="200" rx="12" fill="url(#<%= uid %>-glow)" />
+
+    <!-- Header Bar -->
+    <circle cx="28" cy="30" r="4" fill="#14b8a6" />
+    <circle cx="28" cy="30" r="7.5" fill="#14b8a6" fill-opacity="0.2" />
+    <text x="44" y="34" fill="#f1f5f9" font-family="'Orbitron', ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">
+      <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.header') %>
+    </text>
+
+    <rect x="630" y="18" width="192" height="24" rx="12" fill="rgba(20,184,166,0.12)" stroke="rgba(20,184,166,0.38)" stroke-width="1" />
+    <text x="726" y="34" text-anchor="middle" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" letter-spacing="0.5">
+      NEC • TIA/EIA-568 • FASA/BASA
+    </text>
+    <line x1="18" y1="54" x2="822" y2="54" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+    <!-- ==================== NODE 1: CORE TELECOM ==================== -->
+    <g>
+      <rect x="18" y="72" width="182" height="288" rx="12" fill="url(#<%= uid %>-card-bg)" stroke="rgba(20,184,166,0.38)" stroke-width="1.2" />
+      <rect x="18" y="72" width="182" height="4" rx="2" fill="#14b8a6" />
+
+      <!-- Icon: MDF/IDF Server Rack -->
+      <rect x="32" y="90" width="34" height="34" rx="8" fill="rgba(20,184,166,0.14)" stroke="rgba(20,184,166,0.35)" stroke-width="1" />
+      <rect x="40" y="97" width="18" height="5" rx="1" fill="none" stroke="#2dd4bf" stroke-width="1.4" />
+      <circle cx="54" cy="99.5" r="1" fill="#2dd4bf" />
+      <rect x="40" y="104.5" width="18" height="5" rx="1" fill="none" stroke="#2dd4bf" stroke-width="1.4" />
+      <circle cx="54" cy="107" r="1" fill="#2dd4bf" />
+      <rect x="40" y="112" width="18" height="5" rx="1" fill="none" stroke="#2dd4bf" stroke-width="1.4" />
+      <circle cx="54" cy="114.5" r="1" fill="#2dd4bf" />
+
+      <text x="74" y="103" fill="#2dd4bf" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="0.4">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.tag') %>
+      </text>
+      <text x="74" y="118" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600">
+        NODE 01
+      </text>
+
+      <!-- Title -->
+      <text x="32" y="148" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">
+        <tspan x="32" dy="0"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.title_line1') %></tspan>
+        <% if t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.title_line2', default: '').present? %>
+          <tspan x="32" dy="18"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.title_line2') %></tspan>
+        <% end %>
+      </text>
+
+      <line x1="32" y1="182" x2="186" y2="182" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+      <!-- Bullets -->
+      <circle cx="36" cy="204" r="2.6" fill="#14b8a6" />
+      <text x="46" y="208" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.item1') %>
+      </text>
+
+      <circle cx="36" cy="235" r="2.6" fill="#14b8a6" />
+      <text x="46" y="239" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.item2') %>
+      </text>
+
+      <circle cx="36" cy="266" r="2.6" fill="#14b8a6" />
+      <text x="46" y="270" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.item3') %>
+      </text>
+
+      <circle cx="36" cy="297" r="2.6" fill="#14b8a6" />
+      <text x="46" y="301" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.item4') %>
+      </text>
+
+      <!-- Footer Pill -->
+      <rect x="32" y="324" width="154" height="22" rx="6" fill="rgba(20,184,166,0.1)" stroke="rgba(20,184,166,0.25)" stroke-width="1" />
+      <text x="109" y="339" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node1.badge') %>
+      </text>
+    </g>
+
+    <!-- Connector 1 -> 2 -->
+    <g>
+      <text x="212.5" y="205" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="600">PoE+</text>
+      <line x1="201" y1="216" x2="219" y2="216" stroke="url(#<%= uid %>-conn-1)" stroke-width="2.2" />
+      <polygon points="217,211 225,216 217,221" fill="#38bdf8" />
+    </g>
+
+    <!-- ==================== NODE 2: FIELD BUSES ==================== -->
+    <g>
+      <rect x="225" y="72" width="182" height="288" rx="12" fill="url(#<%= uid %>-card-bg)" stroke="rgba(56,189,248,0.38)" stroke-width="1.2" />
+      <rect x="225" y="72" width="182" height="4" rx="2" fill="#38bdf8" />
+
+      <!-- Icon: Structured Cabling & Bus Loops -->
+      <rect x="239" y="90" width="34" height="34" rx="8" fill="rgba(56,189,248,0.14)" stroke="rgba(56,189,248,0.35)" stroke-width="1" />
+      <circle cx="248" cy="107" r="2.6" fill="#38bdf8" />
+      <circle cx="264" cy="99" r="2.2" fill="#38bdf8" />
+      <circle cx="264" cy="107" r="2.2" fill="#38bdf8" />
+      <circle cx="264" cy="115" r="2.2" fill="#38bdf8" />
+      <path d="M250.5 107 L256 107 L256 99 L261.8 99 M256 107 L261.8 107 M256 107 L256 115 L261.8 115" fill="none" stroke="#38bdf8" stroke-width="1.4" stroke-linecap="round" />
+
+      <text x="281" y="103" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="0.4">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.tag') %>
+      </text>
+      <text x="281" y="118" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600">
+        NODE 02
+      </text>
+
+      <!-- Title -->
+      <text x="239" y="148" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">
+        <tspan x="239" dy="0"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.title_line1') %></tspan>
+        <tspan x="239" dy="18"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.title_line2') %></tspan>
+      </text>
+
+      <line x1="239" y1="182" x2="393" y2="182" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+      <!-- Bullets -->
+      <circle cx="243" cy="204" r="2.6" fill="#38bdf8" />
+      <text x="253" y="208" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.item1') %>
+      </text>
+
+      <circle cx="243" cy="235" r="2.6" fill="#38bdf8" />
+      <text x="253" y="239" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.item2') %>
+      </text>
+
+      <circle cx="243" cy="266" r="2.6" fill="#38bdf8" />
+      <text x="253" y="270" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.item3') %>
+      </text>
+
+      <circle cx="243" cy="297" r="2.6" fill="#38bdf8" />
+      <text x="253" y="301" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.item4') %>
+      </text>
+
+      <!-- Footer Pill -->
+      <rect x="239" y="324" width="154" height="22" rx="6" fill="rgba(56,189,248,0.1)" stroke="rgba(56,189,248,0.25)" stroke-width="1" />
+      <text x="316" y="339" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node2.badge') %>
+      </text>
+    </g>
+
+    <!-- Connector 2 -> 3 -->
+    <g>
+      <text x="420" y="205" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8" font-weight="600">BUS</text>
+      <line x1="408" y1="216" x2="427" y2="216" stroke="url(#<%= uid %>-conn-2)" stroke-width="2.2" />
+      <polygon points="425,211 433,216 425,221" fill="#f59e0b" />
+    </g>
+
+    <!-- ==================== NODE 3: EDGE SUBSYSTEMS ==================== -->
+    <g>
+      <rect x="433" y="72" width="182" height="288" rx="12" fill="url(#<%= uid %>-card-bg)" stroke="rgba(245,158,11,0.38)" stroke-width="1.2" />
+      <rect x="433" y="72" width="182" height="4" rx="2" fill="#f59e0b" />
+
+      <!-- Icon: Security & Life Safety Shield -->
+      <rect x="447" y="90" width="34" height="34" rx="8" fill="rgba(245,158,11,0.14)" stroke="rgba(245,158,11,0.35)" stroke-width="1" />
+      <path d="M464 96 L472.5 99.5 V106.5 C472.5 111.8 468.8 116.2 464 118 C459.2 116.2 455.5 111.8 455.5 106.5 V99.5 Z" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linejoin="round" />
+      <path d="M460.5 107 L463 109.5 L468 104" fill="none" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+
+      <text x="489" y="103" fill="#fbbf24" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9" font-weight="700" letter-spacing="0.4">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.tag') %>
+      </text>
+      <text x="489" y="118" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600">
+        NODE 03
+      </text>
+
+      <!-- Title -->
+      <text x="447" y="148" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700">
+        <tspan x="447" dy="0"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.title_line1') %></tspan>
+        <tspan x="447" dy="18"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.title_line2') %></tspan>
+      </text>
+
+      <line x1="447" y1="182" x2="601" y2="182" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+      <!-- Bullets -->
+      <circle cx="451" cy="204" r="2.6" fill="#f59e0b" />
+      <text x="461" y="208" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.item1') %>
+      </text>
+
+      <circle cx="451" cy="235" r="2.6" fill="#f59e0b" />
+      <text x="461" y="239" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.item2') %>
+      </text>
+
+      <circle cx="451" cy="266" r="2.6" fill="#f59e0b" />
+      <text x="461" y="270" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.item3') %>
+      </text>
+
+      <circle cx="451" cy="297" r="2.6" fill="#f59e0b" />
+      <text x="461" y="301" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.item4') %>
+      </text>
+
+      <!-- Footer Pill -->
+      <rect x="447" y="324" width="154" height="22" rx="6" fill="rgba(245,158,11,0.1)" stroke="rgba(245,158,11,0.25)" stroke-width="1" />
+      <text x="524" y="339" text-anchor="middle" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node3.badge') %>
+      </text>
+    </g>
+
+    <!-- Connector 3 -> 4 -->
+    <g>
+      <text x="627.5" y="205" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="7.5" font-weight="600">LTE/IP</text>
+      <line x1="616" y1="216" x2="634" y2="216" stroke="url(#<%= uid %>-conn-3)" stroke-width="2.2" />
+      <polygon points="632,211 640,216 632,221" fill="#10b981" />
+    </g>
+
+    <!-- ==================== NODE 4: MONITORING & CLOUD ==================== -->
+    <g>
+      <rect x="640" y="72" width="182" height="288" rx="12" fill="url(#<%= uid %>-card-bg)" stroke="rgba(16,185,129,0.42)" stroke-width="1.2" />
+      <rect x="640" y="72" width="182" height="4" rx="2" fill="#10b981" />
+
+      <!-- Icon: 24/7 Cloud & Dual-Path Signal -->
+      <rect x="654" y="90" width="34" height="34" rx="8" fill="rgba(16,185,129,0.14)" stroke="rgba(16,185,129,0.35)" stroke-width="1" />
+      <path d="M664 114 H677.5 C680 114 681.5 112.2 681.5 110 C681.5 107.9 679.9 106.3 677.8 106.1 C677.3 102.8 674.4 100.5 671 100.5 C667.4 100.5 664.6 103.2 664.3 106.7 C662.3 107.1 660.8 108.7 660.8 110.7 C660.8 112.6 662.2 114 664 114 Z" fill="none" stroke="#34d399" stroke-width="1.4" stroke-linejoin="round" />
+      <circle cx="671" cy="108.5" r="1.4" fill="#34d399" />
+
+      <text x="696" y="103" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.6" font-weight="700" letter-spacing="0.3">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.tag') %>
+      </text>
+      <text x="696" y="118" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="8.5" font-weight="600">
+        NODE 04
+      </text>
+
+      <!-- Title -->
+      <text x="654" y="148" fill="#ffffff" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.2" font-weight="700">
+        <tspan x="654" dy="0"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.title_line1') %></tspan>
+        <tspan x="654" dy="18"><%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.title_line2') %></tspan>
+      </text>
+
+      <line x1="654" y1="182" x2="808" y2="182" stroke="rgba(255,255,255,0.08)" stroke-width="1" />
+
+      <!-- Bullets -->
+      <circle cx="658" cy="204" r="2.6" fill="#10b981" />
+      <text x="668" y="208" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.item1') %>
+      </text>
+
+      <circle cx="658" cy="235" r="2.6" fill="#10b981" />
+      <text x="668" y="239" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.item2') %>
+      </text>
+
+      <circle cx="658" cy="266" r="2.6" fill="#10b981" />
+      <text x="668" y="270" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.item3') %>
+      </text>
+
+      <circle cx="658" cy="297" r="2.6" fill="#10b981" />
+      <text x="668" y="301" fill="#cbd5e1" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.2" font-weight="500">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.item4') %>
+      </text>
+
+      <!-- Footer Pill -->
+      <rect x="654" y="324" width="154" height="22" rx="6" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.28)" stroke-width="1" />
+      <text x="731" y="339" text-anchor="middle" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="600">
+        <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.node4.badge') %>
+      </text>
+    </g>
+
+    <!-- Bottom Turnkey Lifecycle Footer Strip -->
+    <rect x="18" y="378" width="804" height="36" rx="8" fill="rgba(15,23,42,0.92)" stroke="rgba(20,184,166,0.24)" stroke-width="1" />
+    <text x="420" y="400" text-anchor="middle" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.2" font-weight="700" letter-spacing="0.6">
+      <%= t('project_items.commercial_low_voltage_life_safety_smart_security_integration.diagram.footer') %>
+    </text>
+  </svg>
+</div>

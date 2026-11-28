@@ -41,12 +41,12 @@
     <div class="flex flex-wrap justify-center items-center gap-8 text-gray-400 text-sm border-t border-white/5 pt-8 max-w-2xl mx-auto">
       <span class="flex items-center gap-2">
         <i class="mdi mdi-briefcase text-teal-500 text-lg"></i>
-        <span>Looking to Hire? Florida Statewide</span>
+        <span><%= t('home.hero.badge_hiring') %></span>
       </span>
       <span class="h-1.5 w-1.5 rounded-full bg-gray-600 hidden sm:block"></span>
       <span class="flex items-center gap-2">
         <i class="mdi mdi-domain text-teal-500 text-lg"></i>
-        <span>B2B Automation & SCADA Solutions</span>
+        <span><%= t('home.hero.badge_b2b') %></span>
       </span>
     </div>
   </div>
@@ -326,6 +326,13 @@
             </div>
 
           </div>
+
+          <% if project.key == "commercial_low_voltage_life_safety_smart_security_integration" %>
+            <!-- Inline SVG System Architecture Diagram (Case Study 03) -->
+            <div class="mt-6 pt-6 border-t border-white/10">
+              <%= render "pages/case_study_03_diagram", diagram_id: "home-cs3" %>
+            </div>
+          <% end %>
         </div>
       <% end %>
     </div>

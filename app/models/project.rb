@@ -116,7 +116,7 @@ class Project < ApplicationRecord
       new(
         title: "Commercial Low-Voltage, Life Safety & Smart Security Integration",
         category: "Case Study 03",
-        description: "Field execution, structured cabling, and system commissioning across commercial and residential sites in Central Florida. Deployed intrusion panels (DSC Neo, PowerSeries, Honeywell), fire alarm loops (SLC & NAC wiring, addressable/conventional devices), access control hardware (maglocks, electric strikes, relay logic, Altronix power), and MDF/IDF server racks under strict NEC and TIA/EIA-568 compliance, integrated with Alarm.com Z-Wave automation.",
+        description: "Turnkey design, structured cabling, and system commissioning across commercial and residential sites in Central Florida (Orlando / Lake Mary corridor). Engineered and deployed intrusion panels (DSC Neo, PowerSeries, Honeywell), fire alarm circuits (SLC & NAC loops, addressable/conventional devices), access control hardware (maglocks, electric strikes, relay logic, Altronix supervised power), and MDF/IDF server racks under strict NEC and TIA/EIA-568 compliance—culminating in dual-path LTE/IP 24/7 central station supervision and Alarm.com Z-Wave building automation.",
         image: nil,
         url: "#",
         tags: "FASA/BASA Certified, Cat6 & MDF/IDF Racks, DSC Neo & Alarm.com, Fire Alarm (SLC/NAC), Access Control & Relays, NEC Compliance",

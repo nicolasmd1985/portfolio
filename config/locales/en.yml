@@ -16,6 +16,7 @@ en:
     en: "English"
     es: "Spanish"
   footer:
+    tagline: "Security Systems | Smart Device Integration | Software Development"
     rights: "All rights reserved"
     made_with: "Made with"
     in: "in"
@@ -30,6 +31,8 @@ en:
       tagline: "Bridging the Gap between Field Hardware (Security, IoT, Automation) and Intelligent Cloud Solutions in Florida."
       cta_calendly: "Schedule a Free Technical Consultation"
       cta_resume: "Download Professional Resume (PDF)"
+      badge_hiring: "Looking to Hire? Florida Statewide"
+      badge_b2b: "B2B Automation & SCADA Solutions"
     about:
       title: "About Me & Value Proposition"
       description: "Electronic Engineer with over 10 years of experience specializing in systems integration, building automation, and IoT technology. Proven track record deploying advanced residential and commercial automation networks (Domotics/Inmotics), configuring network infrastructure, and executing smart technology installations. Expert at bridging the gap between field hardware—including solar energy monitoring, low-voltage control panels, and security networks—with cloud-based infrastructure. Driven by a passion for smart spaces, energy efficiency, and connecting complex technological ecosystems."
@@ -89,10 +92,10 @@ en:
         description: "Postgraduate specialization in Project Management and Business Intelligence, with U.S. credential equivalency officially verified by World Education Services (WES)."
         badge: "WES Verified Postgrad"
       ignition:
-        title: "SCADA & IIoT Systems Specialist (Ignition)"
-        authority: "Inductive Automation Platform"
-        description: "Hands-on specialist in SCADA architecture, connecting field hardware, PLCs, and industrial protocols (Modbus RTU/TCP, BACnet, MQTT) to Ignition dashboards."
-        badge: "SCADA & IIoT Integration"
+        title: "SCADA & IIoT Systems Specialist (Ignition 8.3)"
+        authority: "Inductive Automation — Inductive University Credential (100% Completed)"
+        description: "Hands-on specialist in Ignition 8.3 SCADA architecture, Perspective HMI design, SQL Historian, Python scripting, and industrial protocol integration (Modbus RTU/TCP, BACnet, MQTT)."
+        badge: "Ignition 8.3 Credential"
 
   about:
     meta:
@@ -202,6 +205,15 @@ en:
     filter_saas: "Web & SaaS"
     filter_audio: "Audio & DSP"
     filter_iot: "IoT & Hardware"
+    infra_specs:
+      compute_label: "Compute Host"
+      compute_value: "Google Cloud Engine"
+      proxy_label: "Reverse Proxy"
+      proxy_value: "Nginx + SSL Certbot"
+      orchestration_label: "Orchestration"
+      orchestration_value: "Docker Microservices"
+      database_label: "Database Engine"
+      database_value: "PostgreSQL 15 (Shared)"
     cta_banner:
       title: "Have a Complex Engineering Challenge?"
       description: "From edge microcontrollers (ESP32 / Modbus) and full-stack Rails web platforms to multimodal Gemini voice agents."
@@ -232,7 +244,48 @@ en:
     commercial_low_voltage_life_safety_smart_security_integration:
       title: "Commercial Low-Voltage, Life Safety & Smart Security Integration"
       category: "Case Study 03"
-      description: "Field execution, structured cabling, and system commissioning across commercial and residential sites in Central Florida. Deployed intrusion panels (DSC Neo, PowerSeries, Honeywell), fire alarm loops (SLC & NAC wiring, addressable/conventional devices), access control hardware (maglocks, electric strikes, relay logic, Altronix power), and MDF/IDF server racks under strict NEC and TIA/EIA-568 compliance, integrated with Alarm.com Z-Wave automation."
+      description: "Turnkey design, structured cabling, and system commissioning across commercial and residential sites in Central Florida (Orlando / Lake Mary corridor). Engineered and deployed intrusion panels (DSC Neo, PowerSeries, Honeywell), fire alarm circuits (SLC & NAC loops, addressable/conventional devices), access control hardware (maglocks, electric strikes, relay logic, Altronix supervised power), and MDF/IDF server racks under strict NEC and TIA/EIA-568 compliance—culminating in dual-path LTE/IP 24/7 central station supervision and Alarm.com Z-Wave building automation."
       tags: "FASA/BASA Certified, Cat6 & MDF/IDF Racks, DSC Neo & Alarm.com, Fire Alarm (SLC/NAC), Access Control & Relays, NEC Compliance"
       highlight_title: "Commercial & Life Safety"
       highlight_subtitle: "NEC & Florida FASA/BASA Compliant Field Deployments"
+      diagram:
+        aria_title: "Commercial Low-Voltage and Smart Building System Architecture"
+        aria_desc: "Four-stage system topology showing Core Telecom MDF/IDF Rack, Field Buses with structured cabling and loops, Edge Security, Fire and Access Subsystems, and 24/7 Central Station and Alarm.com Cloud Monitoring."
+        header: "COMMERCIAL LOW-VOLTAGE & SMART BUILDING TOPOLOGY"
+        footer: "TURNKEY LIFECYCLE: DESIGN  →  STRUCTURED CABLING  →  COMMISSIONING  →  24/7 SUPERVISION"
+        node1:
+          tag: "CORE TELECOM"
+          title_line1: "MDF / IDF Rack"
+          title_line2: ""
+          item1: "Cat6 Patch Panel"
+          item2: "PoE+ Switch"
+          item3: "VLANs"
+          item4: "Altronix Power"
+          badge: "TIA/EIA-568 Core"
+        node2:
+          tag: "FIELD BUSES"
+          title_line1: "Structured Cabling"
+          title_line2: "& Loops"
+          item1: "TCP/IP"
+          item2: "RS-485"
+          item3: "Z-Wave"
+          item4: "Fire SLC/NAC"
+          badge: "Multi-Protocol Bus"
+        node3:
+          tag: "EDGE SUBSYSTEMS"
+          title_line1: "Security, Fire"
+          title_line2: "& Access"
+          item1: "DSC Neo / Honeywell"
+          item2: "Addressable Smoke/Pulls"
+          item3: "Maglocks / Strikes"
+          item4: "IP CCTV"
+          badge: "NEC & NFPA 72"
+        node4:
+          tag: "MONITORING & CLOUD"
+          title_line1: "24/7 Central Station"
+          title_line2: "& Alarm.com"
+          item1: "Dual-Path LTE/IP"
+          item2: "24/7 Supervision"
+          item3: "Smart Automation"
+          item4: "Cloud Telemetry"
+          badge: "UL-Listed 24/7"

@@ -16,6 +16,7 @@ es:
     en: "Inglés"
     es: "Español"
   footer:
+    tagline: "Sistemas de Seguridad | Integración de Dispositivos Inteligentes | Desarrollo de Software"
     rights: "Todos los derechos reservados"
     made_with: "Hecho con"
     in: "en"
@@ -30,6 +31,8 @@ es:
       tagline: "Conectando el hardware de campo (Seguridad, IoT, Automatización) con soluciones inteligentes en la nube en Florida."
       cta_calendly: "Agendar Consulta Técnica Gratuita"
       cta_resume: "Descargar Currículum Profesional (PDF)"
+      badge_hiring: "¿Buscas Contratar? Disponible en Todo Florida"
+      badge_b2b: "Soluciones B2B de Automatización y SCADA"
     about:
       title: "Sobre Mí y Propuesta de Valor"
       description: "Ingeniero Electrónico con más de 10 años de experiencia especializado en integración de sistemas, automatización de edificios y tecnología IoT. Trayectoria comprobada en el despliegue de redes de automatización avanzadas residenciales y comerciales (Domótica/Inmótica), configuración de infraestructura de red y ejecución de instalaciones de tecnología inteligente. Experto en cerrar la brecha entre el hardware de campo —incluyendo monitoreo de energía solar, paneles de control de bajo voltaje y redes de seguridad— con la infraestructura basada en la nube. Impulsado por una pasión por los espacios inteligentes, la eficiencia energética y la conexión de ecosistemas tecnológicos complejos."
@@ -89,10 +92,10 @@ es:
         description: "Posgrado enfocado en gerencia de proyectos técnicos, asignación de recursos e inteligencia de negocios, con equivalencia oficial en EE. UU. verificada por WES."
         badge: "Posgrado Verificado WES"
       ignition:
-        title: "SCADA & IIoT Systems Specialist (Ignition)"
-        authority: "Inductive Automation Platform"
-        description: "Especialista práctico en arquitectura SCADA, conectando hardware de campo, PLCs y protocolos industriales (Modbus RTU/TCP, BACnet, MQTT) con dashboards en Ignition."
-        badge: "SCADA & IIoT Integration"
+        title: "Especialista en Sistemas SCADA e IIoT (Ignition 8.3)"
+        authority: "Inductive Automation — Credencial Inductive University (100% Completada)"
+        description: "Especialista práctico en arquitectura SCADA Ignition 8.3, diseño HMI en Perspective, historiadores SQL, scripting en Python e integración de protocolos industriales (Modbus RTU/TCP, BACnet, MQTT)."
+        badge: "Credencial Ignition 8.3"
 
   about:
     meta:
@@ -202,6 +205,15 @@ es:
     filter_saas: "Web y SaaS"
     filter_audio: "Audio y DSP"
     filter_iot: "IoT y Hardware"
+    infra_specs:
+      compute_label: "Servidor de Cómputo"
+      compute_value: "Google Cloud Engine"
+      proxy_label: "Proxy Inverso"
+      proxy_value: "Nginx + SSL Certbot"
+      orchestration_label: "Orquestación"
+      orchestration_value: "Microservicios Docker"
+      database_label: "Motor de Base de Datos"
+      database_value: "PostgreSQL 15 (Compartida)"
     cta_banner:
       title: "¿Tienes un Desafío Complejo de Ingeniería?"
       description: "Desde microcontroladores en el edge (ESP32 / Modbus) y plataformas web full-stack en Rails hasta agentes de voz multimodales con Gemini."
@@ -232,7 +244,48 @@ es:
     commercial_low_voltage_life_safety_smart_security_integration:
       title: "Integración Comercial de Baja Tensión, Seguridad y Automatización"
       category: "Caso de Estudio 03"
-      description: "Ejecución en campo, cableado estructurado y puesta en marcha de sistemas en Florida Central. Implementación de paneles de intrusión (DSC Neo, PowerSeries, Honeywell), lazos de detección de incendio (circuitos SLC y NAC, dispositivos direccionables y convencionales), hardware de control de acceso (electroimanes, cantoneras eléctricas, lógica de relés, fuentes Altronix) y racks MDF/IDF bajo normativas NEC y TIA/EIA-568, integrados con automatización Z-Wave en Alarm.com."
+      description: "Diseño llave en mano, cableado estructurado y puesta en marcha de sistemas en sitios comerciales y residenciales de Florida Central (corredor Orlando / Lake Mary). Implementación de paneles de intrusión (DSC Neo, PowerSeries, Honeywell), circuitos de detección de incendio (lazos SLC y NAC, dispositivos direccionables y convencionales), hardware de control de acceso (electroimanes, cantoneras eléctricas, lógica de relés, fuentes supervisadas Altronix) y racks MDF/IDF bajo normativas NEC y TIA/EIA-568, culminando con supervisión dual LTE/IP hacia estación central 24/7 y automatización Z-Wave en Alarm.com."
       tags: "Certificado FASA/BASA, Cat6 y Racks MDF/IDF, DSC Neo y Alarm.com, Incendio (SLC/NAC), Control de Acceso y Relés, Normativa NEC"
       highlight_title: "Seguridad Comercial y Protección Vital"
       highlight_subtitle: "Despliegues en Campo bajo Normativa NEC y FASA/BASA"
+      diagram:
+        aria_title: "Arquitectura de Sistemas Comerciales de Baja Tensión y Edificios Inteligentes"
+        aria_desc: "Diagrama horizontal de cuatro etapas que muestra Telecomunicaciones Core (Rack MDF/IDF), Buses de Campo (Cableado Estructurado y Lazos), Subsistemas Edge (Seguridad, Incendio y Acceso) y Monitoreo 24/7 en Estación Central y Alarm.com."
+        header: "TOPOLOGÍA COMERCIAL DE BAJA TENSIÓN Y EDIFICIO INTELIGENTE"
+        footer: "CICLO LLAVE EN MANO: DISEÑO  →  CABLEADO ESTRUCTURADO  →  PUESTA EN MARCHA  →  SUPERVISIÓN 24/7"
+        node1:
+          tag: "TELECOM CORE"
+          title_line1: "Rack MDF / IDF"
+          title_line2: ""
+          item1: "Patch Panel Cat6"
+          item2: "Switch PoE+"
+          item3: "VLANs"
+          item4: "Fuentes Altronix"
+          badge: "Núcleo TIA/EIA-568"
+        node2:
+          tag: "BUSES DE CAMPO"
+          title_line1: "Cableado"
+          title_line2: "Estructurado y Lazos"
+          item1: "TCP/IP"
+          item2: "RS-485"
+          item3: "Z-Wave"
+          item4: "Incendio SLC/NAC"
+          badge: "Bus Multiprotocolo"
+        node3:
+          tag: "SUBSISTEMAS EDGE"
+          title_line1: "Seguridad, Incendio"
+          title_line2: "y Control de Acceso"
+          item1: "DSC Neo / Honeywell"
+          item2: "Detectores / Pulsadores"
+          item3: "Imanes / Cantoneras"
+          item4: "CCTV IP"
+          badge: "NEC y NFPA 72"
+        node4:
+          tag: "MONITOREO Y NUBE"
+          title_line1: "Estación Central 24/7"
+          title_line2: "y Alarm.com"
+          item1: "Ruta Dual LTE/IP"
+          item2: "Supervisión 24/7"
+          item3: "Automatización Z-Wave"
+          item4: "Telemetría en la Nube"
+          badge: "Estación UL 24/7"
