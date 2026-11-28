@@ -7,6 +7,12 @@
   <meta name="keywords" content="<%= content_for(:keywords) || t('site.keywords') %>">
   <meta name="author" content="Nicolas Mahecha">
   <meta name="robots" content="index, follow">
+  <% if request.get? %>
+    <link rel="canonical" href="<%= request.base_url + request.path %>">
+    <link rel="alternate" hreflang="en" href="<%= url_for(only_path: false, locale: :en) %>">
+    <link rel="alternate" hreflang="es" href="<%= url_for(only_path: false, locale: :es) %>">
+    <link rel="alternate" hreflang="x-default" href="<%= url_for(only_path: false, locale: :en) %>">
+  <% end %>
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
@@ -28,9 +34,10 @@
   <%= yield :head %>
 
   <%= stylesheet_link_tag "tailwind", "inter-font", "data-turbo-track": "reload" %>
-  <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
   
   <!-- Fonts and Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/@mdi/font@7.2.96/css/materialdesignicons.min.css" rel="stylesheet">
   
@@ -53,7 +60,7 @@
   <header class="nav-container flex items-center justify-between flex-wrap">
     <a href="/" class="nav-brand font-bold tracking-wide orbitron-font">Nicolas Mahecha</a>
     <!-- Hamburger for mobile -->
-    <button id="mobile-menu-button" class="sm:hidden ml-auto text-white focus:outline-none" aria-label="Open menu" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+    <button id="mobile-menu-button" class="sm:hidden ml-auto text-white focus:outline-none" aria-label="<%= t('navigation.open_menu') %>" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
       <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
     </button>
     <!-- Desktop Nav -->
@@ -94,8 +101,8 @@
       <h4 class="text-xl font-bold">Nicolas Mahecha</h4>
       <p class="text-gray-400"><%= t('footer.tagline') %></p>
       <div class="flex justify-center space-x-6 mt-4">
-        <a href="https://www.linkedin.com/in/nm85/" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors">LinkedIn</a>
-        <a href="https://github.com/nicolasmd1985" target="_blank" class="text-gray-400 hover:text-teal-400 transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com/in/nm85/" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors">LinkedIn</a>
+        <a href="https://github.com/nicolasmd1985" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-teal-400 transition-colors">GitHub</a>
       </div>
       <p class="text-gray-500 mt-6">&copy; <%= Time.current.year %> Nicolas Mahecha. <%= t('footer.rights') %>.</p>
     </div>

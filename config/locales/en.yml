@@ -9,6 +9,7 @@ en:
     projects: "Projects & Case Studies"
     contact: "Contact"
     services: "Services"
+    open_menu: "Open navigation menu"
   common:
     language: "Language"
     english: "English"
@@ -50,7 +51,7 @@ en:
       subtitle: "Enterprise B2B Solutions & Local High-End Consulting"
       industrial_automation:
         title: "Industrial Automation & SCADA Integration"
-        description: "Design and optimization of production lines and BAS (Building Automation Systems). Seamless integration of field hardware using industrial protocols (Modbus, BACnet, RS-485, OPC-UA) into centralized monitoring systems (Ignition) to reduce critical downtime and operational energy costs."
+        description: "Design and optimization of production lines and BAS (Building Automation Systems). Seamless integration of field hardware using industrial protocols (Modbus, BACnet, RS-485, OPC-UA) into centralized monitoring systems (Ignition 8.3) to reduce critical downtime and operational energy costs."
       fullstack_apps:
         title: "Custom Full-Stack Web Applications"
         description: "Development of robust, scalable enterprise platforms utilizing Ruby on Rails 8, Python, PostgreSQL, and AWS cloud architectures—ranging from custom field-operations management software to real-time telemetry dashboards."
@@ -113,7 +114,7 @@ en:
       title: "Core Technical Expertise"
       security:
         title: "SCADA & Industrial Systems"
-        fire_alarm: "SCADA & PLC Integration (Ignition)"
+        fire_alarm: "SCADA & PLC Integration (Ignition 8.3)"
         access_control: "Modbus / BACnet / OPC-UA"
         surveillance: "BAS (Building Automation Systems)"
       smart_tech:
@@ -135,10 +136,13 @@ en:
     download_resume: "Download Resume PDF"
 
   services_page:
+    meta:
+      title: "Services — SCADA, Full-Stack Rails & Low-Voltage IoT | Nicolas Mahecha"
+      description: "B2B industrial automation (Ignition 8.3 SCADA, Modbus/BACnet), custom Ruby on Rails 8 & Python software, and commercial low-voltage, life safety & smart building IoT in Florida."
     capabilities_heading: "Technical Capabilities"
     industrial:
       cap_plc: "PLC Programming (Allen Bradley, Siemens)"
-      cap_scada: "SCADA Dashboard Design & Configuration (Ignition)"
+      cap_scada: "SCADA Dashboard Design & Configuration (Ignition 8.3)"
       cap_protocols: "Industrial Protocol Communication (Modbus RTU/TCP, BACnet)"
       cap_historian: "Historian Database Setup & Report Generation"
       cta: "Inquire for Industrial SCADA Contracts"
@@ -219,6 +223,13 @@ en:
       description: "From edge microcontrollers (ESP32 / Modbus) and full-stack Rails web platforms to multimodal Gemini voice agents."
       btn_consultation: "Book Technical Consultation"
       btn_contact: "Get in Touch"
+
+  project_statuses:
+    live_demo: "Live Demo"
+    live_platform: "Live Platform"
+    live_interactive_app: "Live Interactive App"
+    live_voice_system: "Live Voice System"
+    hardware_case_study: "Hardware Case Study"
 
   project_items:
     backyard_ai:

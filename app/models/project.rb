@@ -35,6 +35,11 @@ class Project < ApplicationRecord
     I18n.t("project_items.#{key}.category", default: category)
   end
 
+  def localized_status
+    status_key = status.to_s.parameterize.underscore
+    I18n.t("project_statuses.#{status_key}", default: status)
+  end
+
   def localized_highlight_title
     res = I18n.t("project_items.#{key}.highlight_title", default: "")
     res.presence
@@ -58,7 +63,7 @@ class Project < ApplicationRecord
         title: "Backyard AI",
         category: "Generative AI Landscape",
         description: "Outdoor landscape transformation platform powered by multimodal generative AI (Google Gemini Vision & Nano Banana). Upload yard photos to analyze sunlight, boundaries, and soil layout, generating climate-adapted photorealistic landscaping with native flora while preserving home structures.",
-        image: "projects/backyard.png",
+        image: "projects/backyard.webp",
         url: "https://nicolasmahecha.com/backyard/",
         tags: "Gemini Vision AI, Ruby on Rails API, React Native / Expo Web, Generative AI, Docker",
         status: "Live Demo",
@@ -70,7 +75,7 @@ class Project < ApplicationRecord
         title: "OrdenApp",
         category: "Enterprise Facilities SaaS",
         description: "Enterprise SaaS platform for facilities management, maintenance workflows, and real-time work order dispatching. Features live technician tracking, equipment lifecycle management, and operational analytics.",
-        image: "projects/ordenapp.png",
+        image: "projects/ordenapp.webp",
         url: "https://nicolasmahecha.com/ordenapp/",
         tags: "Ruby on Rails, PostgreSQL, Redis, Hotwire, Nginx Reverse Proxy, Docker",
         status: "Live Platform",
@@ -82,7 +87,7 @@ class Project < ApplicationRecord
         title: "DrumPlay",
         category: "Interactive E-Drum Platform",
         description: "Interactive learning and practice platform for electronic drums (optimized for Alesis Nitro Mesh). Features a real-time dual-stave visual system comparing official MIDI tablature against acoustic transient audio transcription via DSP & Demucs with Web MIDI API.",
-        image: "projects/drumplay.png",
+        image: "projects/drumplay.webp",
         url: "https://nicolasmahecha.com/drumplay/",
         tags: "Web MIDI API, Python, DSP & Demucs, Audio Transcription, Gunicorn, Docker",
         status: "Live Interactive App",
@@ -94,7 +99,7 @@ class Project < ApplicationRecord
         title: "Alarmtronics Voice Dispatch",
         category: "Conversational Multimodal AI",
         description: "Real-time conversational AI voice receptionist for fire and intrusion alarm dispatch telephony. Engineered with low-latency bi-directional WebSockets bridging Telnyx TeXML audio streams with Google Gemini Live API for sub-second neural voice and barge-in response.",
-        image: "projects/alarmtronics.png",
+        image: "projects/alarmtronics.webp",
         url: "https://voz.nicolasmahecha.com",
         tags: "Gemini Live API, Telnyx TeXML Telephony, Python / FastAPI, WebSockets, Docker",
         status: "Live Voice System",

@@ -117,7 +117,7 @@
                   <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
                 </div>
                 <div class="bg-gray-900/90 rounded-md px-3 py-1 text-xs text-gray-400 font-mono truncate max-w-[220px] sm:max-w-xs text-center border border-white/5">
-                  <%= project.url.presence || "system://#{project.key.tr('_', '-')}" %>
+                  <%= project.live? ? project.url : "system://#{project.key.tr('_', '-')}" %>
                 </div>
                 <% if project.port.present? %>
                   <span class="text-[11px] font-mono text-teal-400 bg-teal-500/10 px-2 py-0.5 rounded border border-teal-500/20">
@@ -148,7 +148,7 @@
                       <span class="text-xs text-gray-400 font-medium max-w-xs leading-relaxed"><%= project.localized_highlight_subtitle %></span>
                     </div>
                   <% elsif project.image.present? %>
-                    <%= image_tag project.image, alt: project.localized_title, class: "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" %>
+                    <%= image_tag project.image, alt: project.localized_title, loading: "lazy", decoding: "async", class: "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" %>
                   <% else %>
                     <div class="w-full h-full flex flex-col items-center justify-center text-gray-600">
                       <i class="mdi mdi-application text-5xl mb-2"></i>
@@ -178,7 +178,7 @@
                   </span>
                   <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-2.5 py-0.5 rounded-full font-medium">
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 <%= 'animate-pulse' if project.live? %>"></span>
-                    <%= project.status %>
+                    <%= project.localized_status %>
                   </span>
                 </div>
 
@@ -264,35 +264,45 @@
   </div>
 </section>
 
-<!-- Client-side Interactive Category Filter Script -->
+<!-- Client-side Interactive Category Filter Script (Turbo & Full-Load Compatible) -->
 <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const filterButtons = document.querySelectorAll('#projects-filter-bar .filter-btn');
-    const cards = document.querySelectorAll('#projects-grid .project-card');
+  (function () {
+    function initProjectFilters() {
+      const filterBar = document.getElementById('projects-filter-bar');
+      if (!filterBar || filterBar.dataset.filterBound === 'true') return;
+      filterBar.dataset.filterBound = 'true';
 
-    filterButtons.forEach(btn => {
-      btn.addEventListener('click', function () {
-        const filter = this.getAttribute('data-filter');
+      const filterButtons = filterBar.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('#projects-grid .project-card');
 
-        // Update active button state
-        filterButtons.forEach(b => {
-          b.classList.remove('active', 'bg-teal-500', 'text-gray-950', 'shadow-lg', 'shadow-teal-500/20');
-          b.classList.add('bg-gray-800', 'text-gray-300', 'border', 'border-white/5');
-        });
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', function () {
+          const filter = this.getAttribute('data-filter');
 
-        this.classList.add('active', 'bg-teal-500', 'text-gray-950', 'shadow-lg', 'shadow-teal-500/20');
-        this.classList.remove('bg-gray-800', 'text-gray-300', 'border', 'border-white/5');
+          // Update active button state
+          filterButtons.forEach(b => {
+            b.classList.remove('active', 'bg-teal-500', 'text-gray-950', 'shadow-lg', 'shadow-teal-500/20');
+            b.classList.add('bg-gray-800', 'text-gray-300', 'border', 'border-white/5');
+          });
 
-        // Filter cards
-        cards.forEach(card => {
-          const category = card.getAttribute('data-category');
-          if (filter === 'all' || category === filter) {
-            card.style.display = 'flex';
-          } else {
-            card.style.display = 'none';
-          }
+          this.classList.add('active', 'bg-teal-500', 'text-gray-950', 'shadow-lg', 'shadow-teal-500/20');
+          this.classList.remove('bg-gray-800', 'text-gray-300', 'border', 'border-white/5');
+
+          // Filter cards
+          cards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
         });
       });
-    });
-  });
+    }
+
+    document.addEventListener('turbo:load', initProjectFilters);
+    document.addEventListener('DOMContentLoaded', initProjectFilters);
+    initProjectFilters();
+  })();
 </script>

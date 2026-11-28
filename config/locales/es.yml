@@ -9,6 +9,7 @@ es:
     projects: "Proyectos y Casos de Éxito"
     contact: "Contacto"
     services: "Servicios"
+    open_menu: "Abrir menú de navegación"
   common:
     language: "Idioma"
     english: "Inglés"
@@ -50,7 +51,7 @@ es:
       subtitle: "Soluciones B2B Empresariales y Consultoría Premium Local"
       industrial_automation:
         title: "Automatización Industrial e Integración SCADA"
-        description: "Diseño y optimización de líneas de producción y sistemas BMS/BAS. Integración de hardware de campo mediante protocolos industriales (Modbus, BACnet, RS-485, OPC-UA) hacia sistemas de monitoreo centralizado (Ignition) para reducir tiempos de inactividad y costos energéticos."
+        description: "Diseño y optimización de líneas de producción y sistemas BMS/BAS. Integración de hardware de campo mediante protocolos industriales (Modbus, BACnet, RS-485, OPC-UA) hacia sistemas de monitoreo centralizado (Ignition 8.3) para reducir tiempos de inactividad y costos energéticos."
       fullstack_apps:
         title: "Aplicaciones Web Full-Stack a Medida"
         description: "Desarrollo de plataformas empresariales robustas y escalables utilizando Ruby on Rails 8, Python, PostgreSQL y arquitecturas en la nube AWS, desde software de gestión de operaciones en campo hasta dashboards de telemetría en tiempo real."
@@ -113,7 +114,7 @@ es:
       title: "Experiencia Técnica Principal"
       security:
         title: "Sistemas Industriales y SCADA"
-        fire_alarm: "Integración de SCADA y PLC (Ignition)"
+        fire_alarm: "Integración de SCADA y PLC (Ignition 8.3)"
         access_control: "Protocolos Modbus / BACnet / OPC-UA"
         surveillance: "Sistemas BAS (Building Automation Systems)"
       smart_tech:
@@ -135,10 +136,13 @@ es:
     download_resume: "Descargar Currículum (PDF)"
 
   services_page:
+    meta:
+      title: "Servicios — SCADA, Desarrollo Full-Stack e IoT de Baja Tensión | Nicolas Mahecha"
+      description: "Automatización industrial B2B (Ignition 8.3 SCADA, Modbus/BACnet), aplicaciones web Ruby on Rails 8 y Python, e ingeniería comercial de baja tensión, seguridad y edificios inteligentes en Florida."
     capabilities_heading: "Capacidades Técnicas"
     industrial:
       cap_plc: "Programación de PLCs (Allen Bradley, Siemens)"
-      cap_scada: "Diseño y Configuración de Tableros SCADA (Ignition)"
+      cap_scada: "Diseño y Configuración de Tableros SCADA (Ignition 8.3)"
       cap_protocols: "Comunicación de Protocolos Industriales (Modbus RTU/TCP, BACnet)"
       cap_historian: "Configuración de Bases de Datos Históricas y Reportes"
       cta: "Consultar por Proyectos SCADA"
@@ -219,6 +223,13 @@ es:
       description: "Desde microcontroladores en el edge (ESP32 / Modbus) y plataformas web full-stack en Rails hasta agentes de voz multimodales con Gemini."
       btn_consultation: "Agendar Consulta Técnica"
       btn_contact: "Contáctame"
+
+  project_statuses:
+    live_demo: "Demo en Vivo"
+    live_platform: "Plataforma en Vivo"
+    live_interactive_app: "App Interactiva en Vivo"
+    live_voice_system: "Sistema de Voz en Vivo"
+    hardware_case_study: "Caso de Estudio Hardware"
 
   project_items:
     backyard_ai:

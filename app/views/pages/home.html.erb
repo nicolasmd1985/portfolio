@@ -63,7 +63,7 @@
           <div class="absolute -inset-1.5 bg-gradient-to-r from-teal-500 to-indigo-500 rounded-2xl blur opacity-30 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
           <div class="relative bg-gray-800 rounded-2xl p-4 border border-white/10 w-72 h-72 flex items-center justify-center overflow-hidden">
             <% if asset_path('profile.jpg').present? %>
-              <%= image_tag 'profile.jpg', alt: 'Nicolas Mahecha', class: 'w-full h-full object-cover rounded-xl transition duration-500 group-hover:scale-105' %>
+              <%= image_tag 'profile.jpg', alt: 'Nicolas Mahecha', loading: 'lazy', decoding: 'async', class: 'w-full h-full object-cover rounded-xl transition duration-500 group-hover:scale-105' %>
             <% else %>
               <div class="w-full h-full bg-gradient-to-br from-teal-600 to-indigo-800 rounded-xl flex flex-col items-center justify-center text-center p-4">
                 <i class="mdi mdi-account-cog text-6xl text-teal-200 mb-2"></i>
@@ -226,7 +226,7 @@
                   <% end %>
                   <span class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs px-2.5 py-0.5 rounded-full font-medium">
                     <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 <%= 'animate-pulse' if project.live? %>"></span>
-                    <%= project.status %>
+                    <%= project.localized_status %>
                   </span>
                 </div>
 
@@ -281,7 +281,7 @@
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block"></span>
                   </div>
                   <div class="flex-1 bg-gray-900/90 rounded px-2 py-0.5 text-[11px] text-gray-400 font-mono truncate text-center">
-                    <%= project.url.presence || "system://off-grid-controller" %>
+                    <%= project.live? ? project.url : "system://#{project.key.tr('_', '-')}" %>
                   </div>
                   <% if project.live? %>
                     <i class="mdi mdi-open-in-new text-xs text-gray-500 group-hover/screen:text-teal-400"></i>
@@ -299,7 +299,7 @@
                       <span class="text-xs text-gray-400 font-medium max-w-xs leading-relaxed"><%= project.localized_highlight_subtitle %></span>
                     </div>
                   <% elsif project.image.present? %>
-                    <%= image_tag project.image, alt: project.localized_title, class: "w-full h-full object-cover transition duration-700 ease-out group-hover/screen:scale-105" %>
+                    <%= image_tag project.image, alt: project.localized_title, loading: "lazy", decoding: "async", class: "w-full h-full object-cover transition duration-700 ease-out group-hover/screen:scale-105" %>
                   <% else %>
                     <div class="w-full h-full flex flex-col items-center justify-center text-gray-600">
                       <i class="mdi mdi-code-tags text-4xl mb-2"></i>
