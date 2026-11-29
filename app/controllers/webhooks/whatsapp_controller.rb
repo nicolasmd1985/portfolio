@@ -75,10 +75,19 @@ module Webhooks
     def log_delivery_status(st)
       status = st["status"].to_s
       recipient = st["recipient_id"].to_s
+      meta_id = st["id"].to_s
+      error_json = status == "failed" ? st["errors"].to_json : nil
+
       if status == "failed"
-        Rails.logger.error("[WhatsAppWebhook] Delivery FAILED to #{recipient}: #{st['errors'].to_json}")
+        Rails.logger.error("[WhatsAppWebhook] Delivery FAILED to #{recipient}: #{error_json}")
       else
-        Rails.logger.info("[WhatsAppWebhook] Status #{status} for #{recipient} (id=#{st['id']})")
+        Rails.logger.info("[WhatsAppWebhook] Status #{status} for #{recipient} (id=#{meta_id})")
+      end
+
+      return if meta_id.blank?
+
+      if (record = WhatsappMessage.find_by(meta_message_id: meta_id))
+        record.update(status: status, error_detail: error_json.presence || record.error_detail)
       end
     end
 
@@ -94,13 +103,23 @@ module Webhooks
       from = msg["from"].to_s
       return if message_id.blank? || from.blank?
 
-      # Prevent duplicate auto-replies on Meta retries
+      # Prevent duplicate processing on Meta retries (DB + cache)
       cache_key = "whatsapp_webhook:msg:#{message_id}"
-      return if Rails.cache.exist?(cache_key)
+      return if Rails.cache.exist?(cache_key) || WhatsappMessage.exists?(meta_message_id: message_id)
       Rails.cache.write(cache_key, true, expires_in: 10.minutes)
 
       sender_name = contacts_by_wa_id[from] || "WhatsApp Contact"
       text_body = extract_message_text(msg)
+
+      WhatsappMessage.create!(
+        wa_id: from,
+        sender_name: sender_name,
+        direction: "inbound",
+        body: text_body,
+        message_type: msg["type"].to_s.presence || "text",
+        meta_message_id: message_id,
+        status: "received"
+      )
 
       Rails.logger.info("[WhatsAppWebhook] Received #{msg['type']} from #{from} (#{sender_name}): #{text_body.truncate(120)}")
 
@@ -110,7 +129,18 @@ module Webhooks
       # Send instant bilingual auto-reply with direct booking link (rate-limited per sender to 1 per 15 min)
       reply_cache_key = "whatsapp_webhook:autoreply:#{from}"
       unless Rails.cache.exist?(reply_cache_key)
-        client.send_text(to: from, body: build_auto_reply(sender_name, text_body))
+        reply_body = build_auto_reply(sender_name, text_body)
+        result = client.send_text(to: from, body: reply_body)
+        WhatsappMessage.create!(
+          wa_id: from,
+          sender_name: "Nicolas (Auto)",
+          direction: "outbound",
+          body: reply_body,
+          message_type: "text",
+          meta_message_id: result[:message_id],
+          status: result[:ok] ? "sent" : "failed",
+          error_detail: result[:error]
+        )
         Rails.cache.write(reply_cache_key, true, expires_in: 15.minutes)
       end
 
@@ -121,6 +151,8 @@ module Webhooks
         message_body: text_body,
         message_type: msg["type"].to_s
       ).deliver_later
+    rescue ActiveRecord::RecordNotUnique
+      Rails.logger.info("[WhatsAppWebhook] Duplicate message_id ignored: #{message_id}")
     end
 
     def extract_message_text(msg)

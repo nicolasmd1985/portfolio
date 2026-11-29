@@ -20,7 +20,7 @@ class WhatsappCloudClient
   end
 
   def send_text(to:, body:, preview_url: true)
-    return log_unconfigured unless configured?
+    return { ok: false, error: "WhatsApp Cloud API credentials not configured" } unless configured?
 
     post_message(
       messaging_product: "whatsapp",
@@ -35,7 +35,7 @@ class WhatsappCloudClient
   end
 
   def mark_as_read(message_id:)
-    return log_unconfigured unless configured?
+    return { ok: false, error: "WhatsApp Cloud API credentials not configured" } unless configured?
 
     post_message(
       messaging_product: "whatsapp",
@@ -63,17 +63,28 @@ class WhatsappCloudClient
     request.body = JSON.generate(payload)
 
     response = http.request(request)
-    unless response.is_a?(Net::HTTPSuccess)
+    parsed = parse_json(response.body)
+
+    if response.is_a?(Net::HTTPSuccess)
+      {
+        ok: true,
+        status: response.code.to_i,
+        message_id: parsed.dig("messages", 0, "id"),
+        raw: parsed
+      }
+    else
+      err_msg = parsed.dig("error", "message") || response.body.to_s.truncate(200)
       Rails.logger.error("[WhatsAppCloudClient] API error #{response.code}: #{response.body}")
+      { ok: false, status: response.code.to_i, error: err_msg, raw: parsed }
     end
-    response
   rescue StandardError => e
     Rails.logger.error("[WhatsAppCloudClient] Request failed: #{e.class} - #{e.message}")
-    nil
+    { ok: false, error: "#{e.class}: #{e.message}" }
   end
 
-  def log_unconfigured
-    Rails.logger.warn("[WhatsAppCloudClient] Skipped API call: WHATSAPP_ACCESS_TOKEN or WHATSAPP_PHONE_NUMBER_ID not set")
-    nil
+  def parse_json(raw)
+    JSON.parse(raw.to_s)
+  rescue JSON::ParserError
+    {}
   end
 end

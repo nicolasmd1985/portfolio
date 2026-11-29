@@ -5,6 +5,12 @@ Rails.application.routes.draw do
     post "whatsapp", to: "whatsapp#receive"
   end
 
+  # Private Admin WhatsApp Inbox (HTTP Basic Auth protected, noindex)
+  namespace :admin do
+    get  "whatsapp", to: "whatsapp#index"
+    post "whatsapp/reply", to: "whatsapp#reply"
+  end
+
   scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
     root "pages#home"
     get "about", to: "pages#about"
