@@ -45,6 +45,9 @@ class PagesController < ApplicationController
     @contact = Contact.new
   end
 
+  def privacy
+  end
+
 
 
   def create_message

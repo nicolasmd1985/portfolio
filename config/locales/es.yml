@@ -19,6 +19,7 @@ es:
   footer:
     tagline: "Sistemas de Seguridad | Integración de Dispositivos Inteligentes | Desarrollo de Software"
     rights: "Todos los derechos reservados"
+    privacy: "Política de Privacidad"
     made_with: "Hecho con"
     in: "en"
 
@@ -306,3 +307,29 @@ es:
           item3: "Automatización Z-Wave"
           item4: "Telemetría en la Nube"
           badge: "Estación UL 24/7"
+
+  privacy:
+    meta:
+      title: "Política de Privacidad | Nicolas Mahecha"
+      description: "Política de Privacidad e instrucciones de eliminación de datos para nicolasmahecha.com, agendamiento de consultas técnicas y mensajería por WhatsApp Business Cloud API."
+    title: "Política de Privacidad"
+    last_updated: "Última actualización: 29 de noviembre de 2026"
+    intro: "Esta Política de Privacidad describe cómo Nicolas Mahecha (nicolasmahecha.com, Kissimmee, Florida) recopila, utiliza y protege la información personal enviada a través del formulario de contacto, el agendamiento de consultas técnicas y la mensajería de WhatsApp Business."
+    sections:
+      data_collected:
+        title: "1. Información que Recopilamos"
+        body: "Solo recopilamos la información que proporcionas voluntariamente al contactarnos por consultas de ingeniería, SCADA, IoT, baja tensión o desarrollo de software:"
+        item_contact: "Formulario de Contacto: tu nombre, correo electrónico, asunto y mensaje."
+        item_whatsapp: "WhatsApp Business Cloud API: tu número de teléfono, nombre de perfil de WhatsApp y el contenido del mensaje cuando inicias una conversación con nosotros."
+        item_booking: "Agendamiento de Consultas (Cal.com): fecha, hora, nombre y correo necesarios para confirmar tu llamada técnica de 15 minutos."
+        item_analytics: "Analítica Básica: métricas anónimas de tráfico mediante Google Analytics para mejorar el rendimiento del sitio."
+      how_used:
+        title: "2. Uso de la Información"
+        body: "Tu información se utiliza exclusivamente para responder tus consultas, enviar confirmaciones de agenda, coordinar sesiones técnicas y prestar los servicios de ingeniería solicitados. Nunca vendemos, alquilamos ni compartimos tus datos personales con terceros ni anunciantes."
+      whatsapp_meta:
+        title: "3. WhatsApp Business y Proveedores de Terceros"
+        body: "Cuando escribes a nuestro número de WhatsApp Business, los mensajes se procesan de forma segura a través de la API oficial de Meta WhatsApp Cloud mediante webhooks HTTPS cifrados con verificación de firma HMAC-SHA256. Solo enviamos respuestas automáticas a conversaciones iniciadas directamente por ti."
+      data_deletion:
+        title: "4. Retención y Eliminación de Datos"
+        body: "Conservamos los mensajes de consulta únicamente durante el tiempo necesario para atender tu solicitud o proyecto. Puedes solicitar acceso, corrección o la eliminación total de tus datos de contacto o mensajes de WhatsApp en cualquier momento a través de nuestra página de Contacto indicando 'Solicitud de Eliminación de Datos'. Las solicitudes verificadas se procesan en un plazo máximo de 7 días hábiles."
+    contact_note: "¿Preguntas sobre privacidad o eliminación de datos? Escríbenos desde nuestra página de Contacto."

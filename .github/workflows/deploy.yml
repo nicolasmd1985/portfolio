@@ -132,6 +132,7 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             cd ~/portfolio/
+            chmod 600 .env.production
             chmod +x deploy_script.sh
             ./deploy_script.sh
 

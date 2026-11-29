@@ -19,6 +19,7 @@ en:
   footer:
     tagline: "Security Systems | Smart Device Integration | Software Development"
     rights: "All rights reserved"
+    privacy: "Privacy Policy"
     made_with: "Made with"
     in: "in"
 
@@ -306,3 +307,29 @@ en:
           item3: "Smart Automation"
           item4: "Cloud Telemetry"
           badge: "UL-Listed 24/7"
+
+  privacy:
+    meta:
+      title: "Privacy Policy | Nicolas Mahecha"
+      description: "Privacy Policy and Data Deletion instructions for nicolasmahecha.com, technical consultation booking, and WhatsApp Business Cloud API communications."
+    title: "Privacy Policy"
+    last_updated: "Last updated: November 29, 2026"
+    intro: "This Privacy Policy explains how Nicolas Mahecha (nicolasmahecha.com, Kissimmee, Florida) collects, uses, and protects personal information submitted through our website contact form, technical consultation booking, and WhatsApp Business messaging."
+    sections:
+      data_collected:
+        title: "1. Information We Collect"
+        body: "We only collect information you voluntarily provide when contacting us for engineering, SCADA, IoT, low-voltage, or software development inquiries:"
+        item_contact: "Contact Form: your name, email address, subject, and inquiry message."
+        item_whatsapp: "WhatsApp Business Cloud API: your phone number, WhatsApp profile name, and inbound message content when you initiate a conversation with us."
+        item_booking: "Consultation Scheduling (Cal.com): appointment date, time, name, and email needed to confirm your 15-minute technical call."
+        item_analytics: "Basic Analytics: anonymized traffic metrics via Google Analytics to improve site performance."
+      how_used:
+        title: "2. How We Use Your Information"
+        body: "Your information is used strictly to respond to your inquiries, deliver automated booking confirmations, schedule technical consultations, and provide requested engineering services. We never sell, rent, or trade your personal data to third parties or advertisers."
+      whatsapp_meta:
+        title: "3. WhatsApp Business & Third-Party Processors"
+        body: "When you message our WhatsApp Business number, messages are processed securely via the official Meta WhatsApp Cloud API using encrypted HTTPS webhooks with HMAC-SHA256 signature verification. We only send automated replies in direct response to conversations you initiate."
+      data_deletion:
+        title: "4. Data Retention & Deletion Requests"
+        body: "We retain inquiry messages only as long as necessary to communicate with you and manage ongoing projects. You may request access to, correction of, or complete deletion of your contact records or WhatsApp message history at any time by submitting a request through our Contact page or messaging us with the subject 'Data Deletion Request'. Verified deletion requests are completed within 7 business days."
+    contact_note: "Questions about privacy or data deletion? Reach out directly via our Contact page."

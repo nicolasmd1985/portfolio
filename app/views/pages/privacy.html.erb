@@ -1,0 +1,62 @@
+<% content_for :title, t('privacy.meta.title') %>
+<% content_for :description, t('privacy.meta.description') %>
+
+<section class="py-24 bg-gray-900 min-h-screen">
+  <div class="container mx-auto px-6 max-w-4xl">
+    <div class="text-center mb-12">
+      <h1 class="text-3xl md:text-4xl font-bold orbitron-font text-white mb-3"><%= t('privacy.title') %></h1>
+      <p class="text-sm text-teal-400 font-mono"><%= t('privacy.last_updated') %></p>
+      <div class="w-24 h-1 bg-teal-500 mx-auto mt-4 rounded-full"></div>
+    </div>
+
+    <div class="bg-gray-800/40 border border-white/5 rounded-2xl p-8 md:p-10 shadow-xl backdrop-blur-md space-y-8 text-gray-300 leading-relaxed text-sm md:text-base font-light">
+      <p><%= t('privacy.intro') %></p>
+
+      <div>
+        <h2 class="text-xl font-bold text-white orbitron-font mb-3 flex items-center gap-2">
+          <i class="mdi mdi-database-lock-outline text-teal-400"></i>
+          <span><%= t('privacy.sections.data_collected.title') %></span>
+        </h2>
+        <p class="mb-3"><%= t('privacy.sections.data_collected.body') %></p>
+        <ul class="space-y-2 pl-4">
+          <li class="flex items-start gap-2"><i class="mdi mdi-chevron-right text-teal-400 mt-0.5"></i><span><%= t('privacy.sections.data_collected.item_contact') %></span></li>
+          <li class="flex items-start gap-2"><i class="mdi mdi-chevron-right text-teal-400 mt-0.5"></i><span><%= t('privacy.sections.data_collected.item_whatsapp') %></span></li>
+          <li class="flex items-start gap-2"><i class="mdi mdi-chevron-right text-teal-400 mt-0.5"></i><span><%= t('privacy.sections.data_collected.item_booking') %></span></li>
+          <li class="flex items-start gap-2"><i class="mdi mdi-chevron-right text-teal-400 mt-0.5"></i><span><%= t('privacy.sections.data_collected.item_analytics') %></span></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white orbitron-font mb-3 flex items-center gap-2">
+          <i class="mdi mdi-shield-check-outline text-teal-400"></i>
+          <span><%= t('privacy.sections.how_used.title') %></span>
+        </h2>
+        <p><%= t('privacy.sections.how_used.body') %></p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white orbitron-font mb-3 flex items-center gap-2">
+          <i class="mdi mdi-whatsapp text-teal-400"></i>
+          <span><%= t('privacy.sections.whatsapp_meta.title') %></span>
+        </h2>
+        <p><%= t('privacy.sections.whatsapp_meta.body') %></p>
+      </div>
+
+      <div>
+        <h2 class="text-xl font-bold text-white orbitron-font mb-3 flex items-center gap-2">
+          <i class="mdi mdi-trash-can-outline text-teal-400"></i>
+          <span><%= t('privacy.sections.data_deletion.title') %></span>
+        </h2>
+        <p><%= t('privacy.sections.data_deletion.body') %></p>
+      </div>
+
+      <div class="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-gray-400"><%= t('privacy.contact_note') %></p>
+        <a href="<%= contact_path %>" class="btn-secondary py-2 px-5 text-xs inline-flex items-center gap-2">
+          <i class="mdi mdi-email-outline"></i>
+          <span><%= t('navigation.contact') %></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
