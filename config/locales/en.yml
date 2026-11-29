@@ -187,10 +187,16 @@ en:
       another: "Send Another Message"
     b2b_channels:
       title: "Instant Channels for B2B & Hiring Managers"
-      calendly_desc: "Book a 15-minute free technical consultation to discuss your automation or software needs."
-      whatsapp_desc: "Send a direct WhatsApp message to my corporate profile for rapid assistance."
+      calendly_desc: "Book a 15-minute free technical consultation to discuss your automation, SCADA, or software needs."
+      whatsapp_desc: "Send a direct WhatsApp Business message for rapid engineering assistance."
       whatsapp_btn: "Chat on WhatsApp"
-      calendly_btn: "Schedule on Calendly"
+      whatsapp_prefill: "Hi Nicolas, I'm reaching out from nicolasmahecha.com regarding SCADA, IoT, or software engineering."
+      calendly_btn: "Book Technical Consultation"
+      open_external: "Open booking page in a new tab"
+      modal_title: "15-Min Technical Consultation"
+      modal_subtitle: "Synced directly with Google Calendar (Eastern Time)"
+      loading: "Loading calendar availability..."
+      close: "Close booking modal"
 
   projects:
     meta:

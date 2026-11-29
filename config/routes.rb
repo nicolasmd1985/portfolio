@@ -1,4 +1,10 @@
 Rails.application.routes.draw do
+  # Meta WhatsApp Business Cloud API Webhooks (locale-independent)
+  namespace :webhooks do
+    get  "whatsapp", to: "whatsapp#verify"
+    post "whatsapp", to: "whatsapp#receive"
+  end
+
   scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do
     root "pages#home"
     get "about", to: "pages#about"

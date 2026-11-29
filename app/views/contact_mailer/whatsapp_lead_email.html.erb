@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+  </head>
+  <body>
+    <h1>New WhatsApp Business Message</h1>
+    <p>You received a new inbound message via WhatsApp Business Cloud API:</p>
+
+    <ul>
+      <li><strong>Sender:</strong> <%= @sender_name %></li>
+      <li><strong>Phone:</strong> +<%= @from %></li>
+      <li><strong>Type:</strong> <%= @message_type %></li>
+    </ul>
+
+    <h2>Message</h2>
+    <p><%= @message_body %></p>
+
+    <p>
+      <a href="https://wa.me/<%= @from %>">Reply on WhatsApp</a>
+    </p>
+  </body>
+</html>

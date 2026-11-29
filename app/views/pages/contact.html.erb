@@ -35,7 +35,7 @@
             <div class="flex items-start gap-3">
               <i class="mdi mdi-clock-outline text-teal-400 text-xl mt-1"></i>
               <div>
-                <p class="text-xs text-gray-500 font-bold uppercase tracking-widest">Standard Response</p>
+                <p class="text-xs text-gray-500 font-bold uppercase tracking-widest"><%= t('contact.response_time.label') %></p>
                 <p class="text-gray-300 text-sm leading-relaxed"><%= t('contact.response_time.value') %></p>
               </div>
             </div>
@@ -43,17 +43,22 @@
 
           <!-- Social Links -->
           <div class="flex items-center gap-4 mt-6 pt-6 border-t border-white/5">
-            <a href="https://www.linkedin.com/in/nm85/" target="_blank" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:text-teal-400 hover:bg-teal-500/10 border border-white/5 transition-all duration-300">
+            <a href="https://www.linkedin.com/in/nm85/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:text-teal-400 hover:bg-teal-500/10 border border-white/5 transition-all duration-300" aria-label="LinkedIn">
               <i class="mdi mdi-linkedin text-xl"></i>
             </a>
-            <a href="https://github.com/nicolasmd1985" target="_blank" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:text-teal-400 hover:bg-teal-500/10 border border-white/5 transition-all duration-300">
+            <a href="https://github.com/nicolasmd1985" target="_blank" rel="noopener noreferrer" class="w-10 h-10 bg-gray-900 rounded-full flex items-center justify-center text-gray-400 hover:text-teal-400 hover:bg-teal-500/10 border border-white/5 transition-all duration-300" aria-label="GitHub">
               <i class="mdi mdi-github text-xl"></i>
             </a>
           </div>
         </div>
 
         <!-- B2B Conversion Channels -->
-        <div id="calendly" class="bg-gray-800/40 border border-white/5 rounded-2xl p-6 shadow-lg backdrop-blur-md relative overflow-hidden group">
+        <div
+          id="calendly"
+          data-controller="booking-modal"
+          data-booking-modal-embed-url-value="<%= booking_embed_url %>"
+          class="bg-gray-800/40 border border-white/5 rounded-2xl p-6 shadow-lg backdrop-blur-md relative overflow-hidden group"
+        >
           <div class="absolute -inset-px bg-gradient-to-r from-teal-500/10 to-indigo-500/10 rounded-2xl blur opacity-25 group-hover:opacity-40 transition duration-500"></div>
           <div class="relative z-10">
             <h3 class="text-xl font-bold text-white mb-4 orbitron-font flex items-center gap-2">
@@ -62,29 +67,86 @@
             </h3>
             
             <div class="space-y-6">
-              <!-- Calendly block -->
+              <!-- Dark-Mode Booking Embed (Cal.com / Calendly) -->
               <div class="border-b border-white/5 pb-5">
                 <p class="text-gray-400 text-xs leading-relaxed mb-3">
                   <%= t('contact.b2b_channels.calendly_desc') %>
                 </p>
-                <a href="https://calendly.com/nicolasmahecha" target="_blank" class="btn-primary py-2 px-4 text-xs inline-flex items-center gap-1.5 w-full justify-center">
+                <button
+                  type="button"
+                  data-action="click->booking-modal#open"
+                  class="btn-primary py-2.5 px-4 text-xs inline-flex items-center gap-1.5 w-full justify-center"
+                >
                   <i class="mdi mdi-calendar-check text-base"></i>
                   <span><%= t('contact.b2b_channels.calendly_btn') %></span>
-                </a>
+                </button>
+                <div class="mt-2 text-center">
+                  <a href="<%= booking_url %>" target="_blank" rel="noopener noreferrer" class="text-[11px] text-gray-400 hover:text-teal-400 transition-colors inline-flex items-center gap-1">
+                    <span><%= t('contact.b2b_channels.open_external') %></span>
+                    <i class="mdi mdi-open-in-new text-xs"></i>
+                  </a>
+                </div>
               </div>
 
-              <!-- WhatsApp block -->
+              <!-- WhatsApp Business Cloud API Direct Chat -->
               <div>
                 <p class="text-gray-400 text-xs leading-relaxed mb-3">
                   <%= t('contact.b2b_channels.whatsapp_desc') %>
                 </p>
-                <a href="https://wa.me/19043850725" target="_blank" class="btn-secondary py-2 px-4 text-xs inline-flex items-center gap-1.5 w-full justify-center !border-emerald-500 !text-emerald-400 hover:bg-emerald-500/10">
+                <a href="<%= whatsapp_chat_url %>" target="_blank" rel="noopener noreferrer" class="btn-secondary py-2.5 px-4 text-xs inline-flex items-center gap-1.5 w-full justify-center !border-emerald-500 !text-emerald-400 hover:bg-emerald-500/10">
                   <i class="mdi mdi-whatsapp text-base"></i>
                   <span><%= t('contact.b2b_channels.whatsapp_btn') %></span>
                 </a>
               </div>
             </div>
           </div>
+
+          <!-- Accessible Dark-Mode Booking Modal -->
+          <dialog
+            data-booking-modal-target="dialog"
+            data-action="click->booking-modal#backdropClick close->booking-modal#close"
+            class="w-full max-w-4xl rounded-2xl bg-gray-900 text-white border border-teal-500/30 shadow-2xl p-0 backdrop:bg-black/80 backdrop:backdrop-blur-sm"
+            style="margin: auto; max-height: 90vh;"
+          >
+            <div class="flex items-center justify-between px-5 py-4 border-b border-white/10 bg-gray-950/90">
+              <div>
+                <h4 class="text-base md:text-lg font-bold orbitron-font text-white flex items-center gap-2">
+                  <i class="mdi mdi-calendar-check text-teal-400"></i>
+                  <span><%= t('contact.b2b_channels.modal_title') %></span>
+                </h4>
+                <p class="text-xs text-gray-400 mt-0.5"><%= t('contact.b2b_channels.modal_subtitle') %></p>
+              </div>
+              <div class="flex items-center gap-3">
+                <a href="<%= booking_url %>" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-400 hover:text-teal-300 hidden sm:inline-flex items-center gap-1">
+                  <span><%= t('contact.b2b_channels.open_external') %></span>
+                  <i class="mdi mdi-open-in-new"></i>
+                </a>
+                <button
+                  type="button"
+                  data-action="click->booking-modal#close"
+                  class="w-8 h-8 rounded-lg bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white flex items-center justify-center border border-white/10 transition-colors"
+                  aria-label="<%= t('contact.b2b_channels.close') %>"
+                >
+                  <i class="mdi mdi-close text-lg"></i>
+                </button>
+              </div>
+            </div>
+            <div class="relative bg-gray-900" style="height: 72vh; min-height: 520px;">
+              <div data-booking-modal-target="loader" class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gray-900 z-10">
+                <i class="mdi mdi-loading mdi-spin text-3xl text-teal-400"></i>
+                <span class="text-xs text-gray-400 font-mono"><%= t('contact.b2b_channels.loading') %></span>
+              </div>
+              <iframe
+                data-booking-modal-target="iframe"
+                data-action="load->booking-modal#frameLoaded"
+                title="<%= t('contact.b2b_channels.modal_title') %>"
+                class="w-full h-full border-0 bg-gray-900"
+                style="width: 100%; height: 100%; border: 0;"
+                loading="lazy"
+                allow="payment"
+              ></iframe>
+            </div>
+          </dialog>
         </div>
       </div>
       

@@ -55,6 +55,12 @@ jobs:
           echo "SMTP_PASSWORD=${{ secrets.SMTP_PASSWORD }}" >> .env.production
           echo "RECAPTCHA_SECRET_KEY=${{ secrets.RECAPTCHA_SECRET_KEY }}" >> .env.production
           echo "RECAPTCHA_SITE_KEY=${{ secrets.RECAPTCHA_SITE_KEY }}" >> .env.production
+          [ -n "${{ secrets.BOOKING_URL }}" ] && echo "BOOKING_URL=${{ secrets.BOOKING_URL }}" >> .env.production || true
+          [ -n "${{ secrets.WHATSAPP_BUSINESS_NUMBER }}" ] && echo "WHATSAPP_BUSINESS_NUMBER=${{ secrets.WHATSAPP_BUSINESS_NUMBER }}" >> .env.production || true
+          [ -n "${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}" ] && echo "WHATSAPP_PHONE_NUMBER_ID=${{ secrets.WHATSAPP_PHONE_NUMBER_ID }}" >> .env.production || true
+          [ -n "${{ secrets.WHATSAPP_ACCESS_TOKEN }}" ] && echo "WHATSAPP_ACCESS_TOKEN=${{ secrets.WHATSAPP_ACCESS_TOKEN }}" >> .env.production || true
+          [ -n "${{ secrets.WHATSAPP_VERIFY_TOKEN }}" ] && echo "WHATSAPP_VERIFY_TOKEN=${{ secrets.WHATSAPP_VERIFY_TOKEN }}" >> .env.production || true
+          [ -n "${{ secrets.WHATSAPP_APP_SECRET }}" ] && echo "WHATSAPP_APP_SECRET=${{ secrets.WHATSAPP_APP_SECRET }}" >> .env.production || true
 
       - name: Create deploy script
         run: |

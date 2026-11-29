@@ -187,10 +187,16 @@ es:
       another: "Enviar Otro Mensaje"
     b2b_channels:
       title: "Canales de Respuesta Rápida para Clientes B2B y Reclutadores"
-      calendly_desc: "Reserva una sesión técnica gratuita de 15 minutos para discutir tus necesidades de automatización o software."
-      whatsapp_desc: "Envía un mensaje de WhatsApp directo a mi perfil corporativo para una atención inmediata."
+      calendly_desc: "Reserva una sesión técnica gratuita de 15 minutos para discutir tus necesidades de automatización, SCADA o software."
+      whatsapp_desc: "Envía un mensaje directo a mi perfil de WhatsApp Business para atención técnica inmediata."
       whatsapp_btn: "Chatear por WhatsApp"
-      calendly_btn: "Agendar en Calendly"
+      whatsapp_prefill: "Hola Nicolas, te escribo desde nicolasmahecha.com por proyectos de SCADA, IoT o desarrollo de software."
+      calendly_btn: "Agendar Consulta Técnica"
+      open_external: "Abrir agenda en una pestaña nueva"
+      modal_title: "Consulta Técnica de 15 Minutos"
+      modal_subtitle: "Sincronizado directamente con Google Calendar (Hora del Este)"
+      loading: "Cargando disponibilidad del calendario..."
+      close: "Cerrar ventana de agenda"
 
   projects:
     meta:
