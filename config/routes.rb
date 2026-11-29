@@ -5,10 +5,16 @@ Rails.application.routes.draw do
     post "whatsapp", to: "whatsapp#receive"
   end
 
-  # Private Admin WhatsApp Inbox (HTTP Basic Auth protected, noindex)
+  # Private Admin Authentication & WhatsApp Inbox (Email/Password login, noindex)
   namespace :admin do
-    get  "whatsapp", to: "whatsapp#index"
-    post "whatsapp/reply", to: "whatsapp#reply"
+    get    "setup",          to: "sessions#setup"
+    post   "setup",          to: "sessions#create_setup"
+    get    "login",          to: "sessions#new"
+    post   "login",          to: "sessions#create"
+    delete "logout",         to: "sessions#destroy"
+    get    "whatsapp",       to: "whatsapp#index"
+    get    "whatsapp/poll",  to: "whatsapp#poll"
+    post   "whatsapp/reply", to: "whatsapp#reply"
   end
 
   scope "(:locale)", locale: /#{I18n.available_locales.join("|")}/ do

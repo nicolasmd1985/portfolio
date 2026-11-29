@@ -61,8 +61,6 @@ jobs:
           [ -n "${{ secrets.WHATSAPP_ACCESS_TOKEN }}" ] && echo "WHATSAPP_ACCESS_TOKEN=${{ secrets.WHATSAPP_ACCESS_TOKEN }}" >> .env.production || true
           [ -n "${{ secrets.WHATSAPP_VERIFY_TOKEN }}" ] && echo "WHATSAPP_VERIFY_TOKEN=${{ secrets.WHATSAPP_VERIFY_TOKEN }}" >> .env.production || true
           [ -n "${{ secrets.WHATSAPP_APP_SECRET }}" ] && echo "WHATSAPP_APP_SECRET=${{ secrets.WHATSAPP_APP_SECRET }}" >> .env.production || true
-          [ -n "${{ secrets.ADMIN_USERNAME }}" ] && echo "ADMIN_USERNAME=${{ secrets.ADMIN_USERNAME }}" >> .env.production || true
-          [ -n "${{ secrets.ADMIN_PASSWORD }}" ] && echo "ADMIN_PASSWORD=${{ secrets.ADMIN_PASSWORD }}" >> .env.production || true
 
       - name: Create deploy script
         run: |
